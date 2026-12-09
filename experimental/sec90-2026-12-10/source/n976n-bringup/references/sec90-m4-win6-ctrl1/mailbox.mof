@@ -1,0 +1,9 @@
+#pragma namespace("\\\\.\\root\\wmi")
+[WMI, Dynamic, Provider("WmiProv"), Locale("MS\\0x409"),
+ guid("{9A1223F2-DEAD-4D28-8025-00265104AA36}")]
+class N976nM4Control1
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [WmiDataId(1), read, Description("Format 1 followed by the OS mailbox acceptance words for physical CPU4, CPU5 and CPU6")] uint32 Sample[4];
+};

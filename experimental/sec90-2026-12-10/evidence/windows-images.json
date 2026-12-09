@@ -1,0 +1,352 @@
+{
+  "method": "Aligned 4-byte words from file-backed executable ARM64 PE sections, decoded with Apple LLVM. Counts include embedded data and unreachable instructions. A missing family count is zero.",
+  "decoder": "Apple LLVM version 21.0.0",
+  "images": [
+    {
+      "file": "ntoskrnl.exe",
+      "version": "22621.7699",
+      "bytes": 10449360,
+      "sha256": "4be4780ef7a80673c7dfc7c1336d500a56dcaed7d5954032594f1ed0b6b2a9b6",
+      "words": 2300370,
+      "counts": {
+        "FCMA": 125,
+        "MTE": 102,
+        "PAuth_hint": 42256,
+        "PAuth_nonhint_ISAR2_unknown": 9,
+        "RCpc_base": 1,
+        "RCpc_unscaled_load": 10,
+        "RCpc_unscaled_store": 2,
+        "SB": 29,
+        "SHA3": 2,
+        "SM3": 5,
+        "SPECRES": 5,
+        "SVE_SME_register_or_scalar": 9771,
+        "TME": 1,
+        "unknown": 69919
+      },
+      "rsds": [
+        "3e54f7ad-792c-a91a-d60d-c0902936c64b",
+        1,
+        "ntkrnlmp.pdb"
+      ],
+      "dvrt": {
+        "present": true,
+        "load_config_size": 320,
+        "rva": "0x1039844",
+        "version": 1,
+        "bytes": 12620,
+        "records": [
+          {
+            "symbol": 18446706690314207232,
+            "bytes": 4184
+          },
+          {
+            "symbol": 18446733628349087744,
+            "bytes": 3744
+          },
+          {
+            "symbol": 18446734157703806976,
+            "bytes": 704
+          },
+          {
+            "symbol": 18446734158737702912,
+            "bytes": 48
+          },
+          {
+            "symbol": 18446734158739722240,
+            "bytes": 304
+          },
+          {
+            "symbol": 18446734158739726184,
+            "bytes": 420
+          },
+          {
+            "symbol": 18446734158739726335,
+            "bytes": 204
+          },
+          {
+            "symbol": 18446734158777548799,
+            "bytes": 108
+          },
+          {
+            "symbol": 18446734178104901631,
+            "bytes": 2796
+          }
+        ]
+      }
+    },
+    {
+      "file": "storport.sys",
+      "version": "22621.7699",
+      "bytes": 1125240,
+      "sha256": "fefae8894f4995875d9447dd6486c41827a01fb137ae4c0c19b1515f7e5c4244",
+      "words": 157345,
+      "counts": {
+        "FCMA": 4,
+        "PAuth_hint": 2911,
+        "PAuth_nonhint_ISAR2_unknown": 1,
+        "SVE_SME_register_or_scalar": 598,
+        "unknown": 4317
+      },
+      "rsds": [
+        "f78152c9-b6b7-3573-30da-afe81c23cf64",
+        1,
+        "storport.pdb"
+      ],
+      "dvrt": {
+        "present": true,
+        "load_config_size": 320,
+        "rva": "0x11620c",
+        "version": 1,
+        "bytes": 864,
+        "records": [
+          {
+            "symbol": 7,
+            "bytes": 852
+          }
+        ]
+      }
+    },
+    {
+      "file": "ntoskrnl.exe",
+      "version": "26100.10247",
+      "bytes": 11676584,
+      "sha256": "24efd3f5c542206c2c437724b5183e1a615936c2583d699a3bf08e2c77392517",
+      "words": 2539971,
+      "counts": {
+        "FCMA": 138,
+        "MTE": 108,
+        "PAuth_hint": 48291,
+        "PAuth_nonhint_ISAR2_unknown": 8,
+        "RCpc_base": 3430,
+        "RCpc_unscaled_load": 10,
+        "RCpc_unscaled_store": 2,
+        "SB": 21,
+        "SHA3": 2,
+        "SM3": 5,
+        "SPECRES": 26,
+        "SVE_SME_register_or_scalar": 10726,
+        "TME": 1,
+        "unknown": 74945
+      },
+      "rsds": [
+        "a5546321-9395-0335-b6a3-b2ad7cda1ada",
+        1,
+        "ntkrnlmp.pdb"
+      ],
+      "dvrt": {
+        "present": true,
+        "load_config_size": 328,
+        "rva": "0x123a694",
+        "version": 1,
+        "bytes": 63208,
+        "records": [
+          {
+            "symbol": 7,
+            "bytes": 47592
+          },
+          {
+            "symbol": 8,
+            "bytes": 1956
+          },
+          {
+            "symbol": 18446706690314207232,
+            "bytes": 4524
+          },
+          {
+            "symbol": 18446733628349087744,
+            "bytes": 4044
+          },
+          {
+            "symbol": 18446734157703806976,
+            "bytes": 560
+          },
+          {
+            "symbol": 18446734158737702912,
+            "bytes": 84
+          },
+          {
+            "symbol": 18446734158739722240,
+            "bytes": 664
+          },
+          {
+            "symbol": 18446734158739726184,
+            "bytes": 564
+          },
+          {
+            "symbol": 18446734158739726335,
+            "bytes": 528
+          },
+          {
+            "symbol": 18446734158777548799,
+            "bytes": 60
+          },
+          {
+            "symbol": 18446734178104901631,
+            "bytes": 2500
+          }
+        ]
+      }
+    },
+    {
+      "file": "storport.sys",
+      "version": "26100.10247",
+      "bytes": 2504072,
+      "sha256": "71ba892a59b6b54b27138b0b2ad0822b01a1b102ef9a4907eee35dc4caba1148",
+      "words": 410839,
+      "counts": {
+        "FCMA": 5,
+        "MTE": 1,
+        "PAuth_hint": 5154,
+        "PAuth_nonhint_ISAR2_unknown": 1,
+        "RCpc_base": 998,
+        "RCpc_unscaled_load": 1,
+        "SVE_SME_register_or_scalar": 1259,
+        "unknown": 12927
+      },
+      "rsds": [
+        "962d6c8e-6477-ca6c-0795-7b93436248ad",
+        1,
+        "storport.pdb"
+      ],
+      "dvrt": {
+        "present": true,
+        "load_config_size": 328,
+        "rva": "0x25e370",
+        "version": 1,
+        "bytes": 35428,
+        "records": [
+          {
+            "symbol": 7,
+            "bytes": 6212
+          },
+          {
+            "symbol": 8,
+            "bytes": 29192
+          }
+        ]
+      }
+    },
+    {
+      "file": "ntoskrnl.exe",
+      "version": "28000.3231",
+      "bytes": 12297600,
+      "sha256": "c84657c276501cd119a448247896540ed3e66241b84dff2a75d2af2ecfa28906",
+      "words": 2663245,
+      "counts": {
+        "FCMA": 144,
+        "LS64": 4,
+        "MTE": 107,
+        "PAuth_hint": 51704,
+        "PAuth_nonhint_ISAR2_unknown": 8,
+        "RCpc_base": 4120,
+        "RCpc_unscaled_load": 10,
+        "RCpc_unscaled_store": 2,
+        "SB": 21,
+        "SHA3": 2,
+        "SM3": 5,
+        "SPECRES": 26,
+        "SVE_SME_register_or_scalar": 10997,
+        "TME": 1,
+        "unknown": 77236
+      },
+      "rsds": [
+        "21d1e175-89db-480a-f705-92c92df3173c",
+        1,
+        "ntkrnlmp.pdb"
+      ],
+      "dvrt": {
+        "present": true,
+        "load_config_size": 328,
+        "rva": "0x143b20c",
+        "version": 1,
+        "bytes": 84352,
+        "records": [
+          {
+            "symbol": 7,
+            "bytes": 67524
+          },
+          {
+            "symbol": 8,
+            "bytes": 2444
+          },
+          {
+            "symbol": 18446706690314207232,
+            "bytes": 4736
+          },
+          {
+            "symbol": 18446733628349087744,
+            "bytes": 4232
+          },
+          {
+            "symbol": 18446734157703806976,
+            "bytes": 596
+          },
+          {
+            "symbol": 18446734158737702912,
+            "bytes": 96
+          },
+          {
+            "symbol": 18446734158739722240,
+            "bytes": 648
+          },
+          {
+            "symbol": 18446734158739726184,
+            "bytes": 524
+          },
+          {
+            "symbol": 18446734158739726335,
+            "bytes": 528
+          },
+          {
+            "symbol": 18446734158777548799,
+            "bytes": 108
+          },
+          {
+            "symbol": 18446734178104901631,
+            "bytes": 2784
+          }
+        ]
+      }
+    },
+    {
+      "file": "storport.sys",
+      "version": "28000.3231",
+      "bytes": 2513792,
+      "sha256": "f18f12c940713fbcd464c07f973c87cb924736e382f9a31f17f1ef1e8fc556fd",
+      "words": 408596,
+      "counts": {
+        "FCMA": 5,
+        "MTE": 1,
+        "PAuth_hint": 5006,
+        "PAuth_nonhint_ISAR2_unknown": 2,
+        "RCpc_base": 942,
+        "RCpc_unscaled_load": 1,
+        "SVE_SME_register_or_scalar": 1286,
+        "unknown": 12633
+      },
+      "rsds": [
+        "f494025f-e6d6-0cf3-ed15-1dd5578570d5",
+        1,
+        "storport.pdb"
+      ],
+      "dvrt": {
+        "present": true,
+        "load_config_size": 328,
+        "rva": "0x25f33c",
+        "version": 1,
+        "bytes": 35324,
+        "records": [
+          {
+            "symbol": 7,
+            "bytes": 5960
+          },
+          {
+            "symbol": 8,
+            "bytes": 29340
+          }
+        ]
+      }
+    }
+  ]
+}

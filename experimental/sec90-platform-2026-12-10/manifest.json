@@ -1,0 +1,117 @@
+{
+  "publication_date": "2026-12-10",
+  "platform": "SM-N976N, Exynos 9825",
+  "source_files": 15,
+  "license": "MIT as marked in each selected project source",
+  "files": {
+    "source/a55-control/LoadPolicy.c": {
+      "origin": "n976n-bringup/windows/sec90-a55-win2/LoadPolicy.c",
+      "bytes": 3170,
+      "sha256": "1ec397c762749ce0a938045f5531626f04c850fa1d7772a6670efda27299be12"
+    },
+    "source/a55-control/LoadPolicy.h": {
+      "origin": "n976n-bringup/windows/sec90-a55-win2/LoadPolicy.h",
+      "bytes": 747,
+      "sha256": "7c9fb8f24e0acd0d4bf9412d2b51001efb6c57884a22646327852723508169c4"
+    },
+    "source/a55-control/Pll.c": {
+      "origin": "n976n-bringup/windows/sec90-a55-win2/Pll.c",
+      "bytes": 1989,
+      "sha256": "22f1830eab60500d121828f49d9a3b4fd149ef82103954822266542fa7f1f73e"
+    },
+    "source/a55-control/Policy.c": {
+      "origin": "n976n-bringup/windows/sec90-a55-win1/Policy.c",
+      "bytes": 2456,
+      "sha256": "f71db4eba0fd302504a063fbfaa69c3cbbda6cad1b78e6b0c549b09f7c197588"
+    },
+    "source/a55-control/Policy.h": {
+      "origin": "n976n-bringup/windows/sec90-a55-win1/Policy.h",
+      "bytes": 1346,
+      "sha256": "ac1a901b9c4ac4a1a9de17affa8a7ed8e1c288bae3e388330d1f5c755ec8c7c5"
+    },
+    "source/a55-control/tests/TestLoadPolicy.c": {
+      "origin": "n976n-bringup/windows/sec90-a55-win2/tests/TestLoadPolicy.c",
+      "bytes": 3808,
+      "sha256": "15185c50b5ff19978a20a28db151a19b6885fa2bc1305668fafdea121cf49c06"
+    },
+    "source/a55-dvfs/Dvfs.c": {
+      "origin": "n976n-bringup/common/sec90-a55-dvfs/Dvfs.c",
+      "bytes": 5353,
+      "sha256": "0d2d576bfb7c2b61e071c41012c994a35fd1c34bd454e34457df52525c044666"
+    },
+    "source/a55-dvfs/Dvfs.h": {
+      "origin": "n976n-bringup/common/sec90-a55-dvfs/Dvfs.h",
+      "bytes": 1777,
+      "sha256": "f17fc15f45b182f769102dcb80197f0978406ddc8bff5538f8d2987fc54fa5ad"
+    },
+    "source/a55-dvfs/inspect.c": {
+      "origin": "n976n-bringup/common/sec90-a55-dvfs/inspect.c",
+      "bytes": 5950,
+      "sha256": "03c70576ff2930cbabab73cb954ac14035db72bb063e752c74d21c86440d5cc8"
+    },
+    "source/a55-dvfs/tests.c": {
+      "origin": "n976n-bringup/common/sec90-a55-dvfs/tests.c",
+      "bytes": 4531,
+      "sha256": "68dfdc4b2577f7e4f1057a879bb0dcaa7198337c60181f0cb115caa32bd4a35a"
+    },
+    "source/touch-gpio/Pin.c": {
+      "origin": "n976n-bringup/windows/sec90-touch-irq1-clearfix1/Pin.c",
+      "bytes": 4910,
+      "sha256": "60100e27f4c27e9ee5bf9f534e8bcbcded65a6d61132f45ade87553747d1f49c"
+    },
+    "source/touch-gpio/Pin.h": {
+      "origin": "n976n-bringup/windows/sec90-touch-irq1-trace1-gpio/Pin.h",
+      "bytes": 1423,
+      "sha256": "8a97ed90ba765d7fd651ef4d8d7ee15d791159d539e411bbb0e9cab696be3295"
+    },
+    "source/touch-gpio/tests/PinCases.c": {
+      "origin": "n976n-bringup/windows/sec90-touch-irq1-clearfix1/tests/PinCases.c",
+      "bytes": 6531,
+      "sha256": "5e21a10ef88d368c10ca13c0ab71003390e83a1148d2ad80d600770f6f36bacd"
+    },
+    "source/wifi-counters/FwCounts.h": {
+      "origin": "n976n-bringup/windows/sec90-wifi1-win1-fix15/telemetry/FwCounts.h",
+      "bytes": 532,
+      "sha256": "00b509d21fe54c9e100a43d510af3444add89a534b339fedf29d9f107122d15e"
+    },
+    "source/wifi-counters/FwCounts.inc": {
+      "origin": "n976n-bringup/windows/sec90-wifi1-win1-fix7/trace/FwCounts.inc",
+      "bytes": 2443,
+      "sha256": "d7088934b8b4fa35500db5db221fb9827f88ddd3bc49c0732bc1430626e76504",
+      "base_sha256": "5c2c8e497b6d59a4b66310ba72971f9547bf6b30ccbf20a6d738c764dd9e7d29",
+      "overlay": "n976n-bringup/windows/sec90-wifi1-win1-fix15/telemetry/compose.py",
+      "overlay_sha256": "27fa7ab08a5b106eff6699cd560434094e6d025749c0f2d7bf4a7617b79bbcc5",
+      "output_identity_source": "n976n-bringup/references/sec90-wifi1-win1-fix15/batch-validation/kor12-counters.json"
+    }
+  },
+  "evidence_records": {
+    "A55 Windows load and PLL": {
+      "research_record": "n976n-bringup/references/sec90-a55-win2-fix1/hardware-20261121-run01/RESULT.md",
+      "sha256": "76eb8a52bef404e86dc30835ca5bd06411ae2c848731492ad409fb0892c74633"
+    },
+    "GPIO shutdown stop": {
+      "research_record": "n976n-bringup/references/sec90-touch-irq1-trace1-fix1/hardware-shutdown-20261124-run01/RESULT.md",
+      "sha256": "c86da9712483a038938c1507a9ca36f5c9945e04a74556461759c92cdcaed0bb"
+    },
+    "GPIO candidate host validation": {
+      "research_record": "n976n-bringup/references/sec90-touch-irq1-clearfix1/RESULT.md",
+      "sha256": "b39b9e37a2a7e7b56b73a9fe1578f02d7ee999f694212dfb237f46c030b7ef51"
+    },
+    "Subsequent shutdown report and offline driver identification": {
+      "research_record": "n976n-bringup/references/sec90-touch-irq1-clearfix1/hardware-shutdown-20261204/RESULT.md",
+      "sha256": "36ee0c9b37083084ddfec70c3ee6cd36736d4c6d7c9b4bb784342035d05bcedd"
+    },
+    "Wi-Fi association and completion-ring observation": {
+      "research_record": "n976n-bringup/references/sec90-wifi1-win1-fix15/hardware-20261209-run01/RESULT.md",
+      "sha256": "213ae14dbbeb8420ca7a4cd27db7824aa366226a56b002fa985f2eb078624641"
+    },
+    "Storage volume visibility": {
+      "research_record": "n976n-bringup/references/sec89-ufs-perf5-prod1-hidden1/hardware-20261121/RESULT.md",
+      "sha256": "5397c2c63a68103d171edae203d1d9fdcd33d9fca8a2faf6998782874ba35199"
+    },
+    "Wi-Fi parser historical host fixture": {
+      "research_record": "n976n-bringup/references/sec90-wifi1-win1-fix15/batch-validation/kor12-counters.json",
+      "sha256": "12c15100843d489984f111ee5ffe0be1ad3345ff860a64b873087c9bc68eb7a4"
+    }
+  }
+}

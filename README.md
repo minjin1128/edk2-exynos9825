@@ -4,12 +4,17 @@ Experimental ARM64 UEFI firmware for the **Samsung Galaxy Note10+ 5G, SM-N976N
 (Exynos 9825)**. The original SEC68 development candidate reached a **physical
 Windows PE desktop on 2026-10-20**.
 
-This repository contains the independently documented SEC68 build snapshot and
-a newer [SEC89 source-only development snapshot](experimental/sec89-2026-11-16/README.md).
-The latter adds later UEFI, native Windows UFS/touch/battery and TRACE1 source,
-with its own provenance, original licenses and explicit missing dependencies.
-It is not integrated into the SEC68 build and does not contain private binaries
-or the research archive.
+The root tree preserves the independently documented SEC68 build. Source-only
+research snapshots cover [SEC89 platform development](experimental/sec89-2026-11-16/README.md),
+[SEC90 platform and driver work](experimental/sec90-platform-2026-12-10/README.md),
+and [SEC90 Cortex-A75, Samsung M4 and Windows ARM64 compatibility](experimental/sec90-2026-12-10/README.md).
+
+Later firmware ran Windows on four A55 and two A75 cores. BOOT diagnostics on
+the first M4 confirmed independent GIC targeting and a missing instruction
+required by the tested 24H2, 25H2, 26H2 and 26H1 kernels. The sampled 23H2
+kernel remains a candidate for further study. The [device observations and
+five-build comparison](experimental/sec90-2026-12-10/README.md#windows-build-comparison)
+distinguish Windows, firmware-only and host evidence.
 
 ## Status
 
@@ -68,7 +73,7 @@ and Mu-Silicium structure informing the N976N adaptation. Reference hardware
 behavior is not N976N hardware evidence.
 
 Original SEC68 publication code/tools and documentation use [MIT](LICENSE).
-The later source snapshot retains its own [original license context](experimental/sec89-2026-11-16/LICENSES.md),
+The SEC89 source snapshot retains its own [original license context](experimental/sec89-2026-11-16/LICENSES.md),
 including GPL, BSD-2-Clause-Patent, MIT and dual-licensed Mbed TLS notices.
 It is not blanket-relicensed as MIT. See [NOTICE](NOTICE) and
 [ORIGINS.md](docs/ORIGINS.md). No Microsoft or Samsung binary license is granted.
