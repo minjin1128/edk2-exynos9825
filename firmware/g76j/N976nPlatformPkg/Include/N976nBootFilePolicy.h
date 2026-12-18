@@ -1,0 +1,1 @@
+#define N976N_NATIVE_BOOT_POLICY 1

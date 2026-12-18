@@ -1,0 +1,56 @@
+N976nMaliIrq (2026-12-13), GPL-2.0
+Adapted from drivers/MaliG76Probe, ilyatbn/exynos-woa
+b5696c14cd75d4e748c9d0b64516613f9f124766 (exynos-woa contributors)
+which derives from gahingwoo/wddm-mali-g52 drivers/m1probe 16f7e7c6,
+Copyright gahingwoo, GPL-2.0. The register layout follows Linux Panfrost.
+Derived from the N976N Mali-G76 ID1 driver with a separate ACPI HID,
+service and test certificate. IRQ1 derives from POWER1 FIX2 and tests a GPU cache completion
+interrupt after power and counter checks. It does not submit jobs or expose a display
+adapter or a user-mode interface for register access.
+See the adjacent LICENSE and the upstream notices in references.
+
+ClockShare.c and ClockShare.h are the unchanged MIT-licensed N976N
+CMU_TOP requirement filter and resource checks from charge-control3-fix1.
+Power sequencing and status masks refer to Samsung's SM-N976N KOR12
+Arm Mali bv_r32p1 (JM). See the local source inventory and RESULT.md.
+
+MMU1 extends IRQ1 on the same G76I hardware. Memory.h adapts the
+N976N SEC90 IRQ1 host layout derived from Samsung d2xks bv_r32p1.
+There is no register interface for MMU, job submission or DMA transfer.
+
+MMU2 (2026-12-14) extends that driver with G76M resources. Only the
+control interrupt is connected. MMU status is read through the new
+read-only page using Samsung's bv_r32p1 gpu/mali_kbase_gpu_regmap.h.
+Address-space commands, MMU writes and GPU jobs are excluded.
+
+MMU3 (2026-12-14) adds a second, isolated interrupt diagnostic (GSI 319),
+a bounded AS inventory and a CPU-only walk. The diagnostic uses the
+Samsung bv_r32p1 mali_kbase_irq_linux.c debug test as a design reference.
+No AS programming, job submission or device access to the common buffer.
+
+MMU3 FIX1 (2026-12-14) retains the Samsung diagnostic bit and limits the
+passive wait to a 500 ms deadline and 512 iterations. It adds independent
+ISR and cleanup evidence. No AS roots, job slots or GPU DMA are programmed.
+
+MMU4 (2026-12-14) derives from MMU3 FIX4. Both original and extended
+resource lists are recognized. JOB_CONTROL_BASE from the Samsung
+N976N bv_r32p1 register map is reserved only. The driver compares
+the complete AS inventory a third time after IRQ retirement. No jobs,
+AS writes or device access to the buffer.
+
+JOB1 (2026-12-14) derives from MMU4 for G76J. Samsung N976N R32P1
+mali_kbase_irq_linux.c (JOB IRQ debug test) and JM register definitions
+inform the bounded bit-zero test. No job submission, AS programming or
+device address publication. See references/sec90-mali-g76-job1/RESULT.md.
+
+MMU6 (2026-12-15) extends JOB1 on the same six resources with a fourth
+read-only inventory and a CPU-only model of R32P1 JM AArch64 slots, PTW
+flags and MEMATTR. See references/sec90-mali-g76-mmu6/RESULT.md and
+Samsung N976N bv_r32p1 mali_kbase_mmu_jm.c and mali_kbase_mmu_hw_direct.c.
+The model has no MMIO backend, GPU address publication or submission.
+
+WV1 (2026-12-17) derives from the above MMU6 sources and the fixed job
+format in the pinned MaliG76Probe. It replaces counter and synthetic
+interrupt diagnostics with one AS0/JS0 WRITE_VALUE in a private WDF common
+buffer, masked IRQ polling, cache completion and inactive return checks.
+The earlier scope notes apply only to the named predecessors.

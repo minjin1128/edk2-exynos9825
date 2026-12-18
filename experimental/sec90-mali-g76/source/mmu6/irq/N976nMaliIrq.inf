@@ -1,0 +1,56 @@
+; SPDX-License-Identifier: GPL-2.0
+; N976N G76J MMU6. Six MMIO descriptors and three IRQ resources.
+; Adapted from ilyatbn/exynos-woa MaliG76Probe and gahingwoo m1probe.
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderString%
+DriverVer   = 12/15/2026,0.90.1.16
+CatalogFile = N976nMaliIrq.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskDesc%,,,""
+
+[SourceDisksFiles]
+N976nMaliIrq.sys = 1,,
+
+[Manufacturer]
+%ManufacturerString% = Standard,NTarm64.10.0...22621
+
+[Standard.NTarm64.10.0...22621]
+%DeviceDesc% = N976nMaliIrq_Device, ACPI\N97G0004
+
+[N976nMaliIrq_Device.NT]
+CopyFiles = N976nMaliIrq_Device_Drivers
+
+[N976nMaliIrq_Device_Drivers]
+N976nMaliIrq.sys
+
+[N976nMaliIrq_Device.NT.Services]
+AddService = N976nMaliIrq,%SPSVCINST_ASSOCSERVICE%,N976nMaliIrq_Service_Inst
+
+[N976nMaliIrq_Service_Inst]
+DisplayName   = %ServiceDesc%
+ServiceType   = 1               ; SERVICE_KERNEL_DRIVER
+StartType     = 3               ; SERVICE_DEMAND_START
+ErrorControl  = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary = %13%\N976nMaliIrq.sys
+
+[N976nMaliIrq_Device.NT.Wdf]
+KmdfService = N976nMaliIrq,N976nMaliIrq_Wdf
+
+[N976nMaliIrq_Wdf]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ProviderString         = "N976N"
+ManufacturerString     = "N976N"
+DiskDesc               = "Mali-G76 N976N MMU6 preflight diagnostic Installation Disk"
+DeviceDesc             = "Arm Mali-G76 (MMU6 preflight diagnostic)"
+ServiceDesc            = "Arm Mali-G76 N976N MMU6 preflight diagnostic"

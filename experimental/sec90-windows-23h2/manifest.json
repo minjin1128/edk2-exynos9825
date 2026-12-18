@@ -1,0 +1,60 @@
+{
+  "title": "SEC90 Windows 11 23H2 ARM64 and G76J seven-processor example",
+  "license": "MIT for original code and documentation. See the repository LICENSE and NOTICE.",
+  "platform": "firmware/g76j/N976nPlatformPkg",
+  "edk2": "870158586f14dbf9d57e312ea6ea87141a1b0699",
+  "origins": {
+    "evidence/g76j.json": "G76J MMU4 host ACPI fixture, AML record and source inventory. The AP entry digest came from the matching WIN7C KD1 code and was checked against G76J BdsDxe.",
+    "evidence/windows.json": "Selected processor fields from WIN7C KD1 and HETERO2 kernel observations on 2026-12-12 and the earlier three-class prediction.",
+    "evidence/clocks.json": "Selected PLL and per-processor values from a separate HETERO2 hardware clock observation on 2026-12-12.",
+    "observations.md": "Summary of project results for 23H2 migration, M4 controls and ordering, HETERO1/2, kernel debugging, XTA1 through XTA3 and G76J. No private logs included.",
+    "tools": "Original public host fixture and verification scripts. The synthetic CPU profiles follow the WIN7C and HETERO2 host trials."
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6560,
+      "sha256": "2eae6ed86a6a9e96ad930219d5cfe900a7678817123995570f3041ad1af30e3a"
+    },
+    {
+      "path": "evidence/clocks.json",
+      "bytes": 1345,
+      "sha256": "658b26313ff322c0a6df9bad74952bb2dc1be9de1a644c665062e11ae364d453"
+    },
+    {
+      "path": "evidence/g76j.json",
+      "bytes": 3968,
+      "sha256": "5528c0de725605f499f5d627d8e993e724eb8144d65c9f3d79343cd36a899da0"
+    },
+    {
+      "path": "evidence/windows.json",
+      "bytes": 5312,
+      "sha256": "cb146661055495ba9573eff9c1b3bcca852adb30c88b62707fa56ab64f8c0258"
+    },
+    {
+      "path": "observations.md",
+      "bytes": 7348,
+      "sha256": "f0e935efacb1b6e76c09e0a89731d3580efe4e54e21bd6c2636fa4c3f5fd3010"
+    },
+    {
+      "path": "tools/entry.py",
+      "bytes": 2240,
+      "sha256": "be59dcdfb8cc66be96539d4e418c6f11cf6288353ae83a88e7bd499d13a63cda"
+    },
+    {
+      "path": "tools/reproduce.py",
+      "bytes": 8405,
+      "sha256": "5413d1067269bf938ef8a3b641b45d1f60c6398f4b9dc2250ace33c838f7ca96"
+    },
+    {
+      "path": "tools/test_reproduce.py",
+      "bytes": 2092,
+      "sha256": "cd2b53faea6c71763f0f914d6e9748f018e3031bbd30c5345b2162eb5eb532e5"
+    },
+    {
+      "path": "tools/topology.c",
+      "bytes": 4541,
+      "sha256": "2b83acd96b31835ac54bd13f829b0807b1f39858aa5fb27545870e8516d7927b"
+    }
+  ]
+}

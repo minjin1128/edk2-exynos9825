@@ -1,0 +1,71 @@
+{
+  "origin": "HETERO2, a separate single paused snapshot on 2026-12-12.",
+  "domains": {
+    "A55": {
+      "con0": "0xa0f30311",
+      "reference_hz": 26000000,
+      "pll_hz": 1053000000
+    },
+    "A75": {
+      "con0": "0xa08d0310",
+      "reference_hz": 26000000,
+      "pll_hz": 1222000000
+    },
+    "M4": {
+      "con0": "0xa09f0310",
+      "reference_hz": 26000000,
+      "pll_hz": 1378000000
+    }
+  },
+  "processors": [
+    {
+      "lp": 0,
+      "affinity": "0x81000000",
+      "physical_if": 0,
+      "domain": "A55",
+      "prcb_mhz": 1053
+    },
+    {
+      "lp": 1,
+      "affinity": "0x81000200",
+      "physical_if": 2,
+      "domain": "A55",
+      "prcb_mhz": 1053
+    },
+    {
+      "lp": 2,
+      "affinity": "0x81000300",
+      "physical_if": 3,
+      "domain": "A55",
+      "prcb_mhz": 1053
+    },
+    {
+      "lp": 3,
+      "affinity": "0x80000100",
+      "physical_if": 6,
+      "domain": "M4",
+      "prcb_mhz": 1378
+    },
+    {
+      "lp": 4,
+      "affinity": "0x80000101",
+      "physical_if": 7,
+      "domain": "M4",
+      "prcb_mhz": 1378
+    },
+    {
+      "lp": 5,
+      "affinity": "0x81000400",
+      "physical_if": 4,
+      "domain": "A75",
+      "prcb_mhz": 1222
+    },
+    {
+      "lp": 6,
+      "affinity": "0x81000500",
+      "physical_if": 5,
+      "domain": "A75",
+      "prcb_mhz": 1222
+    }
+  ]
+}

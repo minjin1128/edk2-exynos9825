@@ -1,0 +1,15 @@
+{
+  "profile": "G76J media-free",
+  "flashable": false,
+  "hardware_test": false,
+  "sha256": {
+    "AcpiBspDsdt.aml": "2dc4868e2ecaf4f673a7fdba6d1cb37579a99a90bb040d9e866582534da4f8e9",
+    "DXE.Fv": "c90bfb9712338269209b09d349a6294a48a477fbcda963d6bc35c35ca49d8160",
+    "N976nPhoneSec.efi": "588b71f1ccc2cd6196a4d703b319e7a43b6aebb87c4aa14997d82ac6af062c68",
+    "BdsDxe.efi": "d2d1bef6b055fa1182ad6d8f1fdfad22357db6cc04482cadfc8b7acf11373696",
+    "DxeCore.efi": "b00acbcde7bfe8d4826074922194a34865069d0212227e63fd1d1536ab546220",
+    "N976nBootMediaDxe.efi": "55801e290676988023f5f66c11d660b1c3c7c940be3a87388d0d18de677a9359",
+    "ResetSystemRuntimeDxe.efi": "1af19d1b01a24d578dee82031eed0bad36bc4c7b872a0bde31d84356fda71612",
+    "g76j-research.elf": "a5fd56170ebbd7bc275d675e723a5f9867d3f0b0f70403ea73f79a3c3eb03ed8"
+  }
+}

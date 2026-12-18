@@ -1,0 +1,77 @@
+{
+  "platform": "SM-N976N, Exynos 9825",
+  "component": "BCM4375 station receive policy and FIX25 0.90.4.26 table readback",
+  "license": "MIT for table sources and public runners. See wifi-receive/LICENSE-9820.txt for the station adapter reference notice.",
+  "hardware_run": false,
+  "expected_output": "PASS 95 calls, two pthread overlaps with opposite valid images, 32 consecutive full reads, 11 L1 and 40 L2 mutations, alias, busy fallback, OOM, unaligned, ownership, clock",
+  "files": {
+    "wifi-table/Msg1.h": {
+      "origin": "MSG1 header staged with FIX25",
+      "bytes": 4430,
+      "sha256": "3350064efa1fea26014155a35c9397dd1fa8ad8772975b8b92fd472a9ec00b8e"
+    },
+    "wifi-table/PrivateTable.c": {
+      "origin": "MSG1 checks after FIX16, staged with FIX25",
+      "bytes": 5070,
+      "sha256": "2fbf1eb4a560d5d9ec94705d22179a6a15cfce5de539a09f46fef49bbafc725e"
+    },
+    "wifi-table/PrivateTable.h": {
+      "origin": "MSG1 table header after FIX16 and include flattening, staged with FIX25",
+      "bytes": 1884,
+      "sha256": "0b86df580bfe4e01a3d0432feaf0d56f2f3e0f7c49af52025968c79d634bd98a"
+    },
+    "wifi-table/issued.inc": {
+      "origin": "FIX25 Table426.inc as included in CtrlTransport.c",
+      "bytes": 3541,
+      "sha256": "eaa44cc8b8e6e7e67f3e95f76a588fca6a0a4fd5d027d8224163c1831638ffe7"
+    },
+    "wifi-table/table.c": {
+      "origin": "FIX25 host fixture",
+      "bytes": 7613,
+      "sha256": "b4a4652fec9c1726200045fb38cf96059ac901a0340cb724c88a36cfaf4460ac"
+    },
+    "wifi-receive/Admit.inc": {
+      "origin": "FIX17 CxFilterResult body, matched as part of FIX18, FIX24 and FIX25 RxFilter.c",
+      "bytes": 1091,
+      "sha256": "8ce3e21d38608c75a524e49075b5ace82fc91246da69d465baf361b376d01cb4"
+    },
+    "wifi-receive/Callback.inc": {
+      "origin": "FIX18 host callback stand-ins",
+      "bytes": 1502,
+      "sha256": "696189f5a2cb322ff22202da3c171813506ede190dfbed4bbc455cbf6ce40382"
+    },
+    "wifi-receive/Effective.inc": {
+      "origin": "FIX18 effective filter policy",
+      "bytes": 1134,
+      "sha256": "6618fa0bacc4529a5b9f670a730db038443f02c6d5fcf567a51f9b21f2fef638"
+    },
+    "wifi-receive/FilterState.inc": {
+      "origin": "FIX18 station receive state",
+      "bytes": 236,
+      "sha256": "0a498c31710f336d1a5824785afe2779d245e891be0b5a46e415659bb3fe846e"
+    },
+    "wifi-receive/LICENSE-9820.txt": {
+      "origin": "WIN1 Cx reference license preserved from the source tree",
+      "bytes": 2685,
+      "sha256": "9c995a961395a9b86edc123f3e25999f20b534f124ad17b2561c7313e3e82aae"
+    },
+    "wifi-receive/NetFilter.inc": {
+      "origin": "FIX18 NetAdapterCx registration and callback",
+      "bytes": 3478,
+      "sha256": "2e2a62c0982a9f7bba15567e02434ef95b0a8d8c561d0256a474e6e1f7879eab"
+    },
+    "wifi-receive/RxFilter.h": {
+      "origin": "FIX17 composed header, matched FIX18, FIX24 and FIX25 driver inputs",
+      "bytes": 2198,
+      "sha256": "827fd3c85c8b97df2340a85b81676b7a5111e6ecfd3d89b1dca3472ed8143b83"
+    },
+    "wifi-receive/test.cpp": {
+      "origin": "Public C++17 test harness",
+      "bytes": 4650,
+      "sha256": "fda7079d8922f5ae51fa983c73703d901604be783a9cd311a85b614886cb2a84"
+    }
+  },
+  "hardware_run_scope": "FIX25 candidate test only. Separate historical measurements are included for comparison.",
+  "measurements_sha256": "1ef7c44044f501b3d56e1e6252f195cc7944d9bb2f4afb29fc4191fd89e993a1",
+  "expected_receive_output": "PASS 256 mask pairs, directed receive, privacy, multicast, invalid and stale callbacks"
+}

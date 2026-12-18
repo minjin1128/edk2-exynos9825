@@ -33,7 +33,7 @@ https://github.com/ilyatbn/exynos-woa
 13481b4a0b2a92e9efdb56348d7a08ecee495bf8
 
 Samsung open-source platform/runtime DT information informed the N976N
-adaptation. No proprietary Samsung/Lineage/Windows input files, fonts, FAT
+adaptation. No proprietary Samsung/Lineage/Windows inputs, Windows fonts, FAT
 volumes, firmware images, phone backups or raw hardware photographs are
 redistributed. Names and trademarks identify the target and upstream work;
 this project is not affiliated with or endorsed by the named vendors.
@@ -45,3 +45,22 @@ subtree. Original GPL directory licenses, BSD patent/NTDEV notices, MIT headers
 and Mbed TLS dual-license text remain alongside the relevant files. Consult
 the subtree LICENSES.md and manifest.json; no proprietary input or binary
 redistribution permission is granted.
+
+Phase 1 research distribution (2026-12-18)
+firmware/g76j/ preserves the later platform and wrapper source. The G76J public
+build scripts use the root MIT license. The terms of included
+components continue to apply, including the Intel BSD-2-Clause-Patent EDK II
+LaffStd.c font and its diagnostic glyph subset in PlatformBootManager.c.
+See firmware/g76j/README.md and LICENSES/EDK2.txt.
+
+The SM-N976N KOR 12 Samsung kernel PCIe adaptations in Sec/WifiLink.c,
+Sec/WifiPhy.h and the channel-zero section starting at the internal GPL marker
+in Library/PlatformBootManagerLib/AcpiBspDsdt.asl retain GPL-2.0-only terms.
+The ASL also has an MIT header. Preserve both notices and review the component
+terms before redistribution. See LICENSES/GPL-2.0.txt. UpstreamSha256/LICENSE
+retains the Mbed TLS terms. No broad MIT grant is made for the combined tree.
+
+The experimental snapshots carry their own licensing and attribution. See the
+respective README, LICENSE and NOTICE files. Hardware observations refer to the
+original development configuration. The public distribution omits proprietary
+driver and wireless firmware blobs, signing material, and disk identifiers.

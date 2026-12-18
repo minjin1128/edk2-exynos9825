@@ -1,79 +1,54 @@
-# EDK2 for Exynos 9825 — SM-N976N
+# Windows on Arm for the Galaxy Note10+ 5G
 
-Experimental ARM64 UEFI firmware for the **Samsung Galaxy Note10+ 5G, SM-N976N
-(Exynos 9825)**. The original SEC68 development candidate reached a **physical
-Windows PE desktop on 2026-10-20**.
+**English** · [한국어](README.ko.md)　 | 　[Reproduce](docs/REPRODUCE.md) · [Phase 1 log](docs/PHASE-1.md) · [Device results](docs/PLATFORM.md)
 
-The root tree preserves the independently documented SEC68 build. Source-only
-research snapshots cover [SEC89 platform development](experimental/sec89-2026-11-16/README.md),
-[SEC90 platform and driver work](experimental/sec90-platform-2026-12-10/README.md),
-and [SEC90 Cortex-A75, Samsung M4 and Windows ARM64 compatibility](experimental/sec90-2026-12-10/README.md).
+![Exynos 9825. Three A55, two A75 and two M4 processors in the Windows 11 23H2 experiment. Illustrated screen.](docs/assets/phase-one.svg)
 
-Later firmware ran Windows on four A55 and two A75 cores. BOOT diagnostics on
-the first M4 confirmed independent GIC targeting and a missing instruction
-required by the tested 24H2, 25H2, 26H2 and 26H1 kernels. The sampled 23H2
-kernel remains a candidate for further study. The [device observations and
-five-build comparison](experimental/sec90-2026-12-10/README.md#windows-build-comparison)
-distinguish Windows, firmware-only and host evidence.
+**Phase 1 is closed.** A Samsung **SM-N976N** running experimental EDK II firmware reached the Windows 11 23H2 ARM64 desktop with **seven logical processors**. We observed three scheduling classes, native UFS I/O, touch input and Wi-Fi traffic across several boots. The first Mali-G76 memory job remains unverified on the phone.
 
-## Status
+This repository lets you rebuild the **G76J research firmware** and replay the host tests without a phone or Windows media. The output omits the Windows boot files and the device’s disk identity. **Do not flash these outputs.** A complete Windows installation and a supported daily-use port remain out of scope.
 
-The table describes the supported root **SEC68** snapshot. The newer
-[SEC89 source tree](experimental/sec89-2026-11-16/README.md) separately preserves
-the current PROD1 baseline and the physically untested TRACE1 candidate. Later
-Full Windows/four-CPU/input observations and unresolved regressions are described
-in the dated [progress note](docs/PROGRESS.md).
+## Start here
 
-| Area | Scope |
+```sh
+git clone https://github.com/minjin1128/edk2-exynos9825.git
+cd edk2-exynos9825
+python3 -B reproduce.py --quick
+```
+
+The quick check uses Python 3.10+ and its standard library. To build the seven-processor ACPI tables and run the CPU, storage, wireless and GPU models, add Clang and the pinned EDK II headers.
+
+```sh
+git submodule update --init external/edk2
+python3 -B reproduce.py
+```
+
+[Full Ubuntu 22.04 recipe](docs/REPRODUCE.md) · [G76J firmware build](firmware/g76j/) · [CI runs](https://github.com/minjin1128/edk2-exynos9825/actions/workflows/reproduce.yml)
+
+## What ran on the phone?
+
+| Area | Strongest observation | Boundary |
+| --- | --- | --- |
+| [Boot and display](docs/PHASE-1.md) | Windows PE desktop on October 20, then installed Windows with inherited framebuffer output | No accelerated desktop claim |
+| [CPU and ACPI](experimental/sec90-windows-23h2/) | Windows used 3 × A55, 2 × M4 and 2 × A75 in physical order `0 2 3 6 7 4 5` | CPU1 omitted. Seven cores verified on the tested 23H2 configuration |
+| [Storage](experimental/sec90-storage/) | Windows native UFS read and write, then a restricted disk view in HIDDEN1 | Synthetic disk tests cover selected paths only |
+| [Touch, keys and power](docs/PLATFORM.md) | HID input, volume buttons, battery telemetry and a controlled A55 clock transition | Shutdown, charging and long-term behavior remain experimental |
+| [BCM4375 Wi-Fi](experimental/sec90-peripherals/) | Authorized port and two-way traffic on .4.25. Tester also reported web access | Stability and .4.26 performance unconfirmed |
+| [Mali-G76](experimental/sec90-mali-g76/) | Power, counters and diagnostic interrupts. Firmware returned from a NOP write | WV1 `WRITE_VALUE` reached local builds and models only. No WDDM acceleration |
+
+## Choose the right source tree
+
+| Goal | Start with |
 | --- | --- |
-| UEFI / display | EDK2 DXE/BDS, inherited framebuffer GOP and console |
-| Storage | Bounded, authenticated **read-only** UFS/SYSTEM FAT access before OS handoff |
-| RAM | Existing low heap/private DMA and one admitted 2GiB high bank; not all device RAM |
-| ACPI | N976N-specific MADT/GTDT, BSP-only CPU publication |
-| Windows PE | Original SEC68 candidate: physical user-mode and desktop entry confirmed |
-| Input / reliability | Usable touch/input, desktop responsiveness and long-term stability unverified |
-| Public rebuild | Build/static-check status is recorded separately in [validation](docs/VALIDATION.md) |
+| **Rebuild the latest Windows research configuration** | [G76J source and entry](firmware/g76j/) · [tests and expected outputs](docs/REPRODUCE.md) |
+| Understand why CPU order mattered | [23H2 observations](experimental/sec90-windows-23h2/observations.md) · [earlier ISA comparison](experimental/sec90-2026-12-10/) |
+| Trace the platform evolution | [SEC89](experimental/sec89-2026-11-16/) · [December 10 platform snapshot](experimental/sec90-platform-2026-12-10/) · [UFS timing notes](docs/UFS_MEASUREMENT_NOTES.md) |
+| Revisit the original **SEC68** WinPE milestone | Root [platform](N976nPlatformPkg/), [entry](entry/) and [tools](tools/) · [architecture](docs/ARCHITECTURE.md) · [build](docs/BUILDING.md) · [validation](docs/VALIDATION.md) |
 
-UEFI storage access is **not a Windows storage driver**. This is not a complete
-Windows installation, a universal Exynos port or a SystemReady compliance claim.
-The later touch diagnostic is not included in this SEC68 snapshot.
+The root SEC68 and later G76J builds have different CPU, storage and media contracts. Keep each tree with its matching instructions. The [phase log](docs/PHASE-1.md) explains how the later NVOB firmware probes relate to G76J.
 
-## Build the SEC68 root snapshot
+## Credits and licenses
 
-Start with [BUILDING.md](docs/BUILDING.md). The current build path is macOS with
-an existing OrbStack Ubuntu machine, using isolated RAM scratch/staging. The
-upstream EDK2 revision is pinned. There is no automatic dependency installation,
-phone access or flashing.
+The project draws on [TianoCore EDK II](https://github.com/tianocore/edk2/tree/870158586f14dbf9d57e312ea6ea87141a1b0699), [NTDEV’s Exynos 9810 port](https://github.com/ntdevlabs/exynos9810-woa/tree/6e2cacf15f6b99b198ed12ad242da69eb2259bac), Mu-Silicium, Samsung open-source releases and Exynos Windows driver work. See [Origins](docs/ORIGINS.md) and [NOTICE](NOTICE).
 
-**Windows binaries, fonts, BCD, the reference SYSTEM FAT and Android boot
-template are not redistributed.** This first snapshot supports the exact
-reference input identities in [reference-inputs.json](config/reference-inputs.json),
-not arbitrary ISO/WIM files. The public seal preparer can independently validate
-an already available exact FAT and generate its authentication inputs locally;
-private experiment receipts are not required.
-
-## Source map
-
-| Path | Purpose |
-| --- | --- |
-| [N976nPlatformPkg](N976nPlatformPkg/) | SEC adapter, GOP, boot policy, memory, UFS/FAT and ACPI integration |
-| [entry](entry/) | Android ARM64 Image entry, offline-mapped SEC PE and audited ELF wrapper |
-| [tools](tools/) | Pinned-input admission, isolated build, PE/ELF/FV checks and offline boot packaging |
-| [patches](patches/) | Exact-hash-guarded upstream overlay preserving non-executable code staging |
-| [tests](tests/) | SEC68 public input-contract and refusal-path tests |
-| [SEC89 sources](experimental/sec89-2026-11-16/README.md) | Later development source snapshot, dependencies, omissions and licenses |
-| [UFS measurement notes](docs/UFS_MEASUREMENT_NOTES.md) | Timing boundaries, sampling limits and deferred concurrency lessons |
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Execution flow, trust boundaries and reference structure |
-
-## Origins and licenses
-
-The primary platform reference is [NTDEV's Exynos 9810 port](https://github.com/ntdevlabs/exynos9810-woa/tree/6e2cacf15f6b99b198ed12ad242da69eb2259bac),
-with upstream [EDK2](https://github.com/tianocore/edk2/tree/870158586f14dbf9d57e312ea6ea87141a1b0699)
-and Mu-Silicium structure informing the N976N adaptation. Reference hardware
-behavior is not N976N hardware evidence.
-
-Original SEC68 publication code/tools and documentation use [MIT](LICENSE).
-The SEC89 source snapshot retains its own [original license context](experimental/sec89-2026-11-16/LICENSES.md),
-including GPL, BSD-2-Clause-Patent, MIT and dual-licensed Mbed TLS notices.
-It is not blanket-relicensed as MIT. See [NOTICE](NOTICE) and
-[ORIGINS.md](docs/ORIGINS.md). No Microsoft or Samsung binary license is granted.
+The [MIT license](LICENSE) covers the original root tools and documentation. Components retain their own licenses, including GPL, BSD-2-Clause-Patent and Mbed TLS terms. Microsoft and Samsung proprietary binaries, personal data, signing material and private recovery images are excluded. This is an independent research project.

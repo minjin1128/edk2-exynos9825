@@ -1,0 +1,66 @@
+{
+  "device": "SM-N976N",
+  "wifi_fix24": {
+    "date": "2026-12-14",
+    "driver": "0.90.4.25",
+    "record": "Explorer run 02, selected counter differences",
+    "elapsed_ms": 13106,
+    "received": 582,
+    "transmitted": 469,
+    "table_checks": 2102,
+    "table_elapsed_us": 12411053,
+    "worker_active_elapsed_us": 12869355
+  },
+  "ufs_payloadnc1": {
+    "date": "2026-11-20",
+    "driver": "0.89.2.15",
+    "record": "CDM 16 MiB, SEQ1M Q8T1 read, one pass per trial on the same boot",
+    "trials": [
+      {
+        "read_MB_s": 34.18,
+        "samples_64_KiB": 88,
+        "mean_copy_us": 856.734266,
+        "mean_guard_us": 741.591783
+      },
+      {
+        "read_MB_s": 34.28,
+        "samples_64_KiB": 87,
+        "mean_copy_us": 854.176835,
+        "mean_guard_us": 733.656941
+      },
+      {
+        "read_MB_s": 33.73,
+        "samples_64_KiB": 82,
+        "mean_copy_us": 863.788931,
+        "mean_guard_us": 721.99531
+      }
+    ]
+  },
+  "ufs_io128": {
+    "date": "2026-11-21",
+    "driver": "0.89.2.16",
+    "record": "CDM 16 MiB, default read and write, one pass",
+    "results": [
+      {
+        "row": "SEQ1M Q8T1",
+        "read_MB_s": 43.95,
+        "write_MB_s": 26.63
+      },
+      {
+        "row": "SEQ1M Q1T1",
+        "read_MB_s": 39.56,
+        "write_MB_s": 25.76
+      },
+      {
+        "row": "RND4K Q32T1",
+        "read_MB_s": 3.35,
+        "write_MB_s": 3.6
+      },
+      {
+        "row": "RND4K Q1T1",
+        "read_MB_s": 2.84,
+        "write_MB_s": 2.95
+      }
+    ]
+  }
+}

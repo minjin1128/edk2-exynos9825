@@ -1,0 +1,149 @@
+{
+  "origin": "SEC89 UFS PERF5 PROD1 HIDDEN1, version 0.89.2.18, 2026-11-21",
+  "scope": "Unchanged selected driver sources and notices. Public host tools and documentation added separately.",
+  "omitted": [
+    "Volume-specific headers",
+    "Original filesystem sectors and disk captures",
+    "Build and deployment packages"
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4862,
+      "sha256": "6938fe21bc326d67b0f15248a42b8ccd4bf3cbf76ed92bc1e1d20d88113b7f10",
+      "license": "MIT"
+    },
+    {
+      "path": "source/LICENSE-BSD-Patent.txt",
+      "bytes": 2681,
+      "sha256": "7aa278b6f1a2125d0a0c596fa537caca5a41e7b03f7d2dd0489905f65ffdb984",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/LICENSE-NTDEV.txt",
+      "bytes": 2685,
+      "sha256": "9c995a961395a9b86edc123f3e25999f20b534f124ad17b2561c7313e3e82aae",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nGptVolumeView.c",
+      "bytes": 11946,
+      "sha256": "7ff4719422de16893397bf21d7a56cd93eeb682f0c1b2f26aac057e23a0d412c",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nGptVolumeView.h",
+      "bytes": 2230,
+      "sha256": "3377876083f0a9bff795e8161b899a62bba1ebf367bc46368e223b78c063047d",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nNcRanges.asm",
+      "bytes": 6338,
+      "sha256": "eaf8cbb485dea8cf5f6e42683773430eecf14a2735c13f77083aa6f1037144bd",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nUfs.c",
+      "bytes": 50117,
+      "sha256": "e82b957abd5667fe1975254905d774657ead554091f9c8d79cd00e5df425e27e",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nUfsCore.c",
+      "bytes": 36911,
+      "sha256": "4c3d770d4bb50fa6f6b80f082077d4ea91fa1bc6889af2276413f6f2ba9df69e",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nUfsCore.h",
+      "bytes": 8844,
+      "sha256": "3f1e9150f537bb75669ced2d0674ced89e0fbea9653fd310787d04a97f99a13b",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nUfsGpt.c",
+      "bytes": 13449,
+      "sha256": "541c8b73072b3118e7c0d8f66f72894881380fd5b654c4a519a989dd3ddf22b9",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nUfsGpt.h",
+      "bytes": 2026,
+      "sha256": "cd8b9375b60f4783afa3f589248d0d892d5c7d8d52670a9328c2fd364b668946",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nUfsGptView.c",
+      "bytes": 3302,
+      "sha256": "c96837b37d6a34d5374d96abaf772a3bded064620e56fba4fa1b9d249506569f",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nUfsGptView.h",
+      "bytes": 534,
+      "sha256": "032e78ba781865e1a20769ccc7e58528829bf9dfd9b1549b7ce0ba800d1eb792",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nUfsHandoff.h",
+      "bytes": 2720,
+      "sha256": "11db8f59de0a99a041ba440e7cba7263101d836b0a7fe96db50ff211547419b2",
+      "license": "MIT"
+    },
+    {
+      "path": "source/N976nUfsLease.c",
+      "bytes": 3225,
+      "sha256": "0cc1f32f460933445eaf3dbe557de43e2748fede96166cb9f41042c4642be85b",
+      "license": "MIT"
+    },
+    {
+      "path": "source/N976nUfsLease.h",
+      "bytes": 448,
+      "sha256": "a00c61b55d9d3f1d58a4a15ebf807cb785aff513ed9e0f6c6af724601c0e4703",
+      "license": "MIT"
+    },
+    {
+      "path": "source/N976nUfsScope.c",
+      "bytes": 13904,
+      "sha256": "bb0f8badeb2af2f2e61d4afed9691a4b4487b0405490785f9cf40f61c89d9300",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nUfsScope.h",
+      "bytes": 3670,
+      "sha256": "fac25bbf04e45106637d49992d7d9909406389760c00288bf69436eaf8e8fc10",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nUfsScsi.c",
+      "bytes": 8414,
+      "sha256": "fe13e0d0dfcdc649d8e8ecdf69b8ae6834e85eb8c94e1dad8f9d14f0e30d04f7",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nUfsScsi.h",
+      "bytes": 1052,
+      "sha256": "5cca8a6fe70ef4200aac018dbc3675b70986153931b8a54037a4eb2a2515a2d6",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "source/N976nUfsTrace.h",
+      "bytes": 3159,
+      "sha256": "067240f0c03aa2806e4ee5eb2a69f57cd8b685c00d5f20e3dc7918c0f3546645",
+      "license": "BSD-2-Clause-Patent"
+    },
+    {
+      "path": "tools/fixture.c",
+      "bytes": 4407,
+      "sha256": "9be1649d9e69be510b080c32178a5edf36d0b3a0eeb2138783f7ada9d486394b",
+      "license": "MIT"
+    },
+    {
+      "path": "tools/reproduce.py",
+      "bytes": 4874,
+      "sha256": "14f5c74bb8232256da0ab08c7c9fe48a7a4c337fb73ac9f8d91dcfb6c8933c65",
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="376" viewBox="0 0 1280 376" role="img" aria-labelledby="title desc">
+  <title id="title">Exynos 9825 — Windows on Arm for SM-N976N</title>
+  <desc id="desc">The Windows 11 23H2 experiment used three Cortex-A55 cores, two Cortex-A75 cores and two Samsung M4 cores. Phone screen is an illustration.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#071627"/><stop offset="1" stop-color="#0f3040"/>
+    </linearGradient>
+    <linearGradient id="sky" x2=".45" y2="1">
+      <stop stop-color="#183767"/><stop offset=".64" stop-color="#40a7cc"/><stop offset="1" stop-color="#55f2ce"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2="1">
+      <stop stop-color="#d9f2ff"/><stop offset=".35" stop-color="#397597"/><stop offset=".73" stop-color="#92d4eb"/><stop offset="1" stop-color="#45667f"/>
+    </linearGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle r="1.1" cx="2" cy="2" fill="#88c7e9" opacity=".19"/></pattern>
+    <clipPath id="screen"><rect x="1017" y="39" width="142" height="298" rx="11"/></clipPath>
+    <g id="core">
+      <rect width="64" height="58" rx="8" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity=".1"/>
+      <path d="M9 9h7m-7 0v7M48 49h7v-7" fill="none" stroke="currentColor"/>
+      <path d="M22 0v-5m10 5v-5m10 5v-5M22 58v5m10-5v5m10-5v5" stroke="currentColor"/>
+    </g>
+  </defs>
+  <rect width="1280" height="376" rx="18" fill="url(#bg)"/>
+  <path d="M668 0H1280V376H668Z" fill="url(#grid)"/>
+  <g fill="none" stroke="#417695" stroke-width="1.6">
+    <path d="M863 103h54l39 39h78M863 185h180M863 267h54l39-39h78"/>
+    <path d="M1170 164h34l44-44h32m-110 60h42l43-43h25m-110 72h24l56 56h30m-110-39h20l55 55h35" opacity=".58"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="60" y="74" font-size="21" letter-spacing="4" font-weight="bold" fill="#62e8cd">SM-N976N   /   PHASE 01</text>
+    <text x="55" y="163" font-size="78" letter-spacing="-3" font-weight="bold" fill="#f4fbff">Exynos 9825</text>
+    <text x="59" y="215" font-size="33" fill="#cce6fa">EDK II  ·  Windows on Arm</text>
+    <path d="M60 256h447" stroke="#40647c"/>
+    <text x="60" y="308" font-size="23" fill="#9bc4df">Windows 11 23H2</text>
+    <circle cx="275" cy="300" r="3" fill="#85aecc"/>
+    <text x="303" y="308" font-size="23" fill="#dceffc">7 logical processors</text>
+  </g>
+  <g font-family="Menlo,Consolas,monospace" font-weight="bold" font-size="22" text-anchor="middle">
+    <g color="#63dfcc" fill="#8cfde3">
+      <use href="#core" x="631" y="74"/><use href="#core" x="713" y="74"/><use href="#core" x="795" y="74"/>
+      <text x="663" y="111">A55</text><text x="745" y="111">A55</text><text x="827" y="111">A55</text>
+    </g>
+    <g color="#68baff" fill="#a7d9ff">
+      <use href="#core" x="713" y="156"/><use href="#core" x="795" y="156"/>
+      <text x="745" y="193">A75</text><text x="827" y="193">A75</text>
+    </g>
+    <g color="#ecba61" fill="#ffd89b">
+      <use href="#core" x="713" y="238"/><use href="#core" x="795" y="238"/>
+      <text x="745" y="275">M4</text><text x="827" y="275">M4</text>
+    </g>
+  </g>
+  <circle cx="916" cy="103" r="4" fill="#63dfcc"/><circle cx="916" cy="185" r="4" fill="#68baff"/><circle cx="916" cy="267" r="4" fill="#ecba61"/>
+  <rect x="1009" y="32" width="158" height="312" rx="17" fill="#04111c" stroke="url(#edge)" stroke-width="3"/>
+  <path d="M1006 95v46m0 16v21" stroke="#a6c5de" stroke-width="3" stroke-linecap="round"/>
+  <g clip-path="url(#screen)">
+    <rect x="1017" y="39" width="142" height="298" fill="url(#sky)"/>
+    <circle cx="1119" cy="176" r="25" fill="#baeee1"/>
+    <path d="M1017 232l47-73 41 51 54-28v150h-142" fill="#377ca4"/>
+    <path d="M1017 196l62 49 43-24 37-18v130h-142" fill="#1b5e85"/>
+    <path d="M1017 290l49-17 93-38v102h-142" fill="#113855"/>
+    <rect x="1031" y="89" width="91" height="56" rx="4" fill="#082237" stroke="#abdffb"/>
+    <path d="M1032 96h89" stroke="#abdffb" stroke-width="4"/>
+    <path d="M1038 106l4 4-4 4m7 0h5m-12 8h32m-32 7h18" stroke="#71ebda" fill="none" stroke-width="2"/>
+    <path d="M1017 327h142" stroke="#d5f6ff" stroke-width="19"/>
+    <path d="M1065 326h48" stroke="#297bb2" stroke-dasharray="6 5" stroke-width="6"/>
+    <circle cx="1088" cy="49" r="4.8" fill="#03101c"/>
+  </g>
+</svg>

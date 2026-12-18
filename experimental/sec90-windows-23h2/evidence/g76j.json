@@ -1,0 +1,154 @@
+{
+  "origin": "G76J build and host fixture. All parking addresses are synthetic.",
+  "inputs_sha256": {
+    "Include/N976nA55Entry.h": "343656ea35c2e48550f3e8fbc4fa3c4d6f3f8060fb25be36b5d2a8defca06e7c",
+    "Include/N976nA55Clock.h": "d6dd7d25b9018d22709dc97f146559f9fbd460dde61eb5f045416b81aa01ee96",
+    "Include/N976nA55Probe.h": "b5faa6967a32621d4371d0fad65a8a71790b537a439c37b9967af2fba77b3643",
+    "Include/N976nAcpiPlatform.h": "dd2d87592e08db810f1d0cd205fb17feed2779877ff1832456b8a4e4c357bc7e",
+    "Include/N976nPlatform.h": "f2954a6bafbd169b12eb42d2b7186d827b0b39ac466276223004ec9e117ec320",
+    "Library/PlatformBootManagerLib/AcpiPlatform.c": "3132c62e2583b7c94fcde25eafea9c394ae2264e3007913bc841f93245996ba6",
+    "Library/PlatformBootManagerLib/A55Probe.c": "c9a3c8a6a59e58b3e1ddfb4c9c5118d5e0264d859c3a4d1954ac5ac2b01b33b4",
+    "Library/PlatformBootManagerLib/A55Entry.S": "11e5c4c4af6a5eed99cb7303bc9a904aae9e280c60d1ef87a8b0fa2076fcf91c",
+    "Library/PlatformBootManagerLib/AcpiBspDsdt.asl": "b807187cbd99d6e8806b7ee1305d06080f46c0e8efd09700739969cc86c4e5e1"
+  },
+  "table_wire": {
+    "madt_sha256": "35c8829e211e634c14db47c389ad408bdd76ceb135d616b7919248cbc95ef4ab",
+    "pptt_sha256": "98d0ca2ab516ce4e928506ae9137f9c4f0997f16d71306e1e1855b982ea94312",
+    "madt_bytes": 642,
+    "pptt_bytes": 196,
+    "gicc": [
+      {
+        "uid": 0,
+        "interface": 0,
+        "mpidr": 0,
+        "flags": 1,
+        "parked_address": 0,
+        "parking_version": 0,
+        "efficiency": 0
+      },
+      {
+        "uid": 1,
+        "interface": 2,
+        "mpidr": 512,
+        "flags": 1,
+        "parked_address": 2499821568,
+        "parking_version": 1,
+        "efficiency": 0
+      },
+      {
+        "uid": 2,
+        "interface": 3,
+        "mpidr": 768,
+        "flags": 1,
+        "parked_address": 2499887104,
+        "parking_version": 1,
+        "efficiency": 0
+      },
+      {
+        "uid": 3,
+        "interface": 6,
+        "mpidr": 256,
+        "flags": 1,
+        "parked_address": 2499952640,
+        "parking_version": 1,
+        "efficiency": 2
+      },
+      {
+        "uid": 4,
+        "interface": 7,
+        "mpidr": 257,
+        "flags": 1,
+        "parked_address": 2500018176,
+        "parking_version": 1,
+        "efficiency": 2
+      },
+      {
+        "uid": 5,
+        "interface": 4,
+        "mpidr": 1024,
+        "flags": 1,
+        "parked_address": 2500083712,
+        "parking_version": 1,
+        "efficiency": 1
+      },
+      {
+        "uid": 6,
+        "interface": 5,
+        "mpidr": 1280,
+        "flags": 1,
+        "parked_address": 2500149248,
+        "parking_version": 1,
+        "efficiency": 1
+      }
+    ],
+    "pptt_package_offset": 36,
+    "pptt_leaf_uids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "efficiency_classes": [
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
+      1
+    ]
+  },
+  "gpu": {
+    "device": "G76M",
+    "hid": "N97G0004",
+    "uid": 0,
+    "cca": 0,
+    "windows": [
+      {
+        "address": "0x15862000",
+        "length": 4096,
+        "access": "read-only"
+      },
+      {
+        "address": "0x18402000",
+        "length": 4096,
+        "access": "read-only"
+      },
+      {
+        "address": "0x18500000",
+        "length": 4096,
+        "access": "read-write"
+      },
+      {
+        "address": "0x1a240000",
+        "length": 12288,
+        "access": "read-only"
+      },
+      {
+        "address": "0x18502000",
+        "length": 4096,
+        "access": "read-write"
+      },
+      {
+        "address": "0x18501000",
+        "length": 4096,
+        "access": "read-write"
+      }
+    ],
+    "aml_length": 53571,
+    "aml_sha256": "2dc4868e2ecaf4f673a7fdba6d1cb37579a99a90bb040d9e866582534da4f8e9",
+    "gsi": [
+      321,
+      319,
+      320
+    ]
+  },
+  "ap_entry": {
+    "stub_bytes": 848,
+    "config_offset": 792,
+    "stub_sha256": "42f263a50b1a9779ad2f74048fbf205e376e47727d8b77a94d90d8dfa16ef4c7"
+  }
+}

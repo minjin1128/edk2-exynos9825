@@ -1,0 +1,31 @@
+SM-N976N / Exynos 9825 Mali-G76 research snapshot
+Phase 1, 18 December 2026
+
+The MMU6 and WV1 diagnostic projects, their INF metadata and test models
+are distributed under GNU GPL version 2. The GPL-2.0 and GPL-2.0-only
+file markers refer to GPL version 2 only. See the original copies of
+the license and project notices in source/mmu6/irq/ and source/wv1/irq/.
+The same license applies to check.py, which adapts the two local host
+harnesses and supplies a new publication and offline build check.
+
+The ClockShare.c and ClockShare.h helpers retain their MIT headers.
+The root MIT license covers those files and the new documentation.
+It does not relicense the GPL components.
+
+Both snapshots descend from ilyatbn/exynos-woa, drivers/MaliG76Probe,
+revision b5696c14cd75d4e748c9d0b64516613f9f124766, exynos-woa contributors.
+https://github.com/ilyatbn/exynos-woa/tree/b5696c14cd75d4e748c9d0b64516613f9f124766/drivers/MaliG76Probe
+The driver directory has its own GPL-2.0 license. The original m1probe
+is Copyright gahingwoo, GPL-2.0, wddm-mali-g52 revision 16f7e7c6.
+https://github.com/gahingwoo/wddm-mali-g52/tree/16f7e7c6/drivers/m1probe
+
+Samsung SM-N976N KOR12 Arm Mali bv_r32p1 JM and Linux Panfrost informed
+the register definitions and sequencing. The fixed job format follows
+the Exynos 9820 reference. The N976N work changes device binding, power
+checks, memory ownership, sampling and event retirement. The legacy.py
+fixture comes from this project's earlier CPU-only FIRSTJOB3 model.
+
+Historical paths in the original per-driver notices identify engineering
+records. The public tree contains the selected source, offline tests,
+project metadata and summaries. No vendor SDK, operating system, captured
+device data, certificate or binary package is included.

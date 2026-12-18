@@ -1,0 +1,198 @@
+{
+  "publication_date": "2026-12-18",
+  "platform": "SM-N976N, Exynos 9825, Mali-G76",
+  "source_files": 28,
+  "license": "GPL-2.0-only, except MIT ClockShare files and documentation. See NOTICE.",
+  "files": {
+    "EVIDENCE.md": {
+      "bytes": 8419,
+      "sha256": "b8593e1ef0c6e9714aeb56fbb6a45bed3a0c00045f0ed648b24742a8f8721f85"
+    },
+    "NOTICE": {
+      "bytes": 1766,
+      "sha256": "803cc7c0a3e9beb26f6ee163d95f6aa78370c0a47266bdd2b29d62e72637f575"
+    },
+    "README.md": {
+      "bytes": 6487,
+      "sha256": "808b27ea72b918b3968d8dbf4ce8bc9e9caf2bc079395835f67936919a0d36b7"
+    },
+    "check.py": {
+      "bytes": 9973,
+      "sha256": "b89f5f71f8f0e5e085611ae33146d1334986de4f90d7a388536a6a64886f7438"
+    },
+    "source/mmu6/irq/ClockShare.c": {
+      "bytes": 3485,
+      "sha256": "f6daddf92967e987516e9ad0dabe7f3ade84edaa593bc7ded5d5b3b0d23f790e",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/irq/ClockShare.c"
+    },
+    "source/mmu6/irq/ClockShare.h": {
+      "bytes": 1207,
+      "sha256": "e7f123fb27fb07b01195f4d892580f9ce58d136bfa140d5fccc6c09508364aff",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/irq/ClockShare.h"
+    },
+    "source/mmu6/irq/LICENSE": {
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/irq/LICENSE"
+    },
+    "source/mmu6/irq/Memory.h": {
+      "bytes": 12276,
+      "sha256": "26690d637cf817c33e7f170fb91f590f610c0b2ef32dd9acd08e960a9ece6d97",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/irq/Memory.h"
+    },
+    "source/mmu6/irq/N976nMaliIrq.c": {
+      "bytes": 43197,
+      "sha256": "1f8c0e4f7770121f03db89d4004ad8b676f9be43ae02860c15a633e268fbeb58",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/irq/N976nMaliIrq.c"
+    },
+    "source/mmu6/irq/N976nMaliIrq.inf": {
+      "bytes": 1618,
+      "sha256": "4c93e6fa9f141de3906060a6eda89b92e445b3ab4ce84f2a450a39de815467b4",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/irq/N976nMaliIrq.inf"
+    },
+    "source/mmu6/irq/N976nMaliIrq.vcxproj": {
+      "bytes": 2555,
+      "sha256": "57d862aecd15b7ffdba153d96225418801aee3662eaf99ffc75a3d7228e32b85",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/irq/N976nMaliIrq.vcxproj"
+    },
+    "source/mmu6/irq/NOTICE": {
+      "bytes": 2885,
+      "sha256": "78aabdce2e5a3de1c0d34ca28b5101f88e4ec2f2f16a9aad194f70694bc409a1",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/irq/NOTICE"
+    },
+    "source/mmu6/irq/Probe.c": {
+      "bytes": 21104,
+      "sha256": "116721e2cfa254ee43802c15aa77fee50472cdf2244a9b30812fee95ca9a5fd7",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/irq/Probe.c"
+    },
+    "source/mmu6/irq/Probe.h": {
+      "bytes": 8655,
+      "sha256": "ae190677eea5062219df6b315b346cda51e840a98ab7ce9afd8304c83a6bd334",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/irq/Probe.h"
+    },
+    "source/mmu6/tests/dma.inc": {
+      "bytes": 2993,
+      "sha256": "ef825bd507580613ef251d03bd799fbd8977f05049e3e1821b9e5c0ffa18a5a1",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/tests/dma.inc"
+    },
+    "source/mmu6/tests/memory-tests.inc": {
+      "bytes": 7476,
+      "sha256": "1b8e7cfdee49668c97b866956d1b4448bd9e719c9666c8e65b12a03538ba2e1b",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/tests/memory-tests.inc"
+    },
+    "source/mmu6/tests/probe.c": {
+      "bytes": 53993,
+      "sha256": "5c1a62925c6e05ce42be80c101b19070d73202ae79568a0962d98d9601e0c009",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/tests/probe.c"
+    },
+    "source/mmu6/tests/shared.inc": {
+      "bytes": 2735,
+      "sha256": "8649985477cee65c8c888338c00962c8ed2da07694e17f7acb001f156926b430",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-mmu6/tests/shared.inc"
+    },
+    "source/wv1/irq/ClockShare.c": {
+      "bytes": 3485,
+      "sha256": "f6daddf92967e987516e9ad0dabe7f3ade84edaa593bc7ded5d5b3b0d23f790e",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/irq/ClockShare.c"
+    },
+    "source/wv1/irq/ClockShare.h": {
+      "bytes": 1207,
+      "sha256": "e7f123fb27fb07b01195f4d892580f9ce58d136bfa140d5fccc6c09508364aff",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/irq/ClockShare.h"
+    },
+    "source/wv1/irq/LICENSE": {
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/irq/LICENSE"
+    },
+    "source/wv1/irq/Memory.h": {
+      "bytes": 10588,
+      "sha256": "340e316e9d650178b444f9a4a8e26c4225d25b19c8ff9fe591371dded5049f09",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/irq/Memory.h"
+    },
+    "source/wv1/irq/N976nMaliIrq.c": {
+      "bytes": 9222,
+      "sha256": "07c83f312e31e9edf4c4cde2c581c6f31cb4f4b9100ae5a9d92045c88496380a",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/irq/N976nMaliIrq.c"
+    },
+    "source/wv1/irq/N976nMaliIrq.inf": {
+      "bytes": 1638,
+      "sha256": "e236a91b3ab71aa77b53c7abf108acc5e60adaa536cdfd342548fdfb954cb340",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/irq/N976nMaliIrq.inf"
+    },
+    "source/wv1/irq/N976nMaliIrq.vcxproj": {
+      "bytes": 2627,
+      "sha256": "b58e85c1012261843df128310366ac936d1401b52ea66ed9a8541ecd7d144747",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/irq/N976nMaliIrq.vcxproj"
+    },
+    "source/wv1/irq/NOTICE": {
+      "bytes": 3236,
+      "sha256": "abb5b66c7078820362d246869131f727be36733d46806375c2bccc979b141c37",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/irq/NOTICE"
+    },
+    "source/wv1/irq/Probe.c": {
+      "bytes": 3878,
+      "sha256": "919d4ad0f0502eae0e9d73994d700d1e1692bebe0d6f3c7fb1080ee9cc276659",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/irq/Probe.c"
+    },
+    "source/wv1/irq/Probe.h": {
+      "bytes": 1929,
+      "sha256": "9eb3056be39c4c7293a3bc4e8c8911c0e86b6d9bab770c11045d5d6974724f4a",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/irq/Probe.h"
+    },
+    "source/wv1/irq/Wv.h": {
+      "bytes": 940,
+      "sha256": "0ef39a37f90740750ad6f980481bbc7197c0260b623b7ff00e9c44f0d71facf9",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/irq/Wv.h"
+    },
+    "source/wv1/irq/WvEngine.h": {
+      "bytes": 13179,
+      "sha256": "86220f67e3e9e580e0682884795ff6a0907efd9fbc83ef6cd218c561990e467c",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/irq/WvEngine.h"
+    },
+    "source/wv1/tests/legacy.py": {
+      "bytes": 4553,
+      "sha256": "3902b960271e5d23c9809f4a3c37ca99081fda3d019f4f679d67630c56499989",
+      "origin": "n976n-bringup/references/sec90-mali-g76-firstjob3/legacy/legacy.py"
+    },
+    "source/wv1/tests/wv_test.c": {
+      "bytes": 11926,
+      "sha256": "b642efe9198390286e2c206e3e112994e8634d37f77a3e24149548ef80a32cd6",
+      "origin": "n976n-bringup/windows/sec90-mali-g76-wv1/tests/wv_test.c"
+    }
+  },
+  "host_reference": {
+    "mmu6": {
+      "callbacks_sha256": "a455a0b9d1b75e099fcc2f70c2780e227e9764804bb6019e7173911330bdac46",
+      "sample_sha256": [
+        "b3b27210d45bfb2e52e8e93d81ea0a11331bb6a6782da05e4affd654357a8277",
+        "0d02ef70c4a59b028f0a879314ba3f48cc752abf42e73de08b6675d98682fe8b",
+        "48fff59caa9fe607de755c48f169885926896b123487d514e4f3d58d826b39b5",
+        "eb80fc9b2e7c47642ec76d21a5aa3fa57d8bbe6107e6a0154566e5d7a08432a3",
+        "17dd2c6a248930da9880dc99aa95354298979f9536c1bb0b215a7b0daf3b0451",
+        "b97363aea4b2cd548c9d3e81550307604b728ceb9eb2f42379eb1685762b64eb"
+      ],
+      "result": "PASS 30473 scenarios including GPU+MMU+JOB IRQ lock, AS inventory, stale session, timing, retirement, refusal and PnP lifetime, PMU 12644 gate 2120 PLL 54, 94208 write checks, 11712 memory cases"
+    },
+    "wv1": {
+      "before_sha256": "d47e9fdc6c28c08417e123adde76f5760cd4d11cfb8e56bd31b576052b3e5ff1",
+      "after_sha256": "854aa7d48f6e9f6e9f45a1ad0badf620926705f4fe1dc15fae7a1c79f274bc47",
+      "result": {
+        "runs": 2262,
+        "successes": 260,
+        "rejected": 2002,
+        "quarantined": 1669,
+        "trace_failure_injections": 1830,
+        "success_reads": 904,
+        "success_writes": 20,
+        "image_word_mutations": 22528,
+        "named_faults": 43
+      }
+    }
+  },
+  "input_checks": {
+    "mmu6": "WDK build input digests, host input digests and callback selection match historical MMU6.",
+    "wv1": "WDK build input digests, host engine input digests and synthetic fixture source match historical WV1."
+  },
+  "scope": "Sources and synthetic models. WV1 has no device result. Hardware photographs, raw records and deployment assets excluded."
+}
