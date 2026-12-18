@@ -23,7 +23,11 @@ function Read-Image([string]$ImagePath,[string]$Directory,[bool]$Export,[bool]$S
     $script:usedSparse=$Sparse
     $script:reads++
     $script:exported=$Export
-    if ($Export) {return 'test-image-hash'}
+    if ($Export) {
+        if ($script:badDigest -eq 'short') {return 'bad'}
+        $script:sampleDigest
+        if ($script:badDigest -eq 'cim') {[pscustomobject]@{Attached=$false}}
+    }
 }
 function Hash([string]$Path) {
     $name=[IO.Path]::GetFileName($Path)
@@ -39,6 +43,8 @@ function Test-Path([string]$LiteralPath) {
 }
 function Reset-Test {
     $script:reads=0
+    $script:sampleDigest='ab' * 32
+    $script:badDigest=''
     $script:damaged=''
     $script:unexpected=''
     $script:receiptName=''
@@ -58,12 +64,12 @@ if ($reads -ne 1 -or $exported -ne $false -or $receiptName -ne 'preflight.json' 
 Reset-Test
 Complete-Offline 'image' $PSScriptRoot $row $false
 if ($reads -ne 1 -or !$exported -or $receiptName -ne 'servicing.json' -or
-    $row.userdata_sha256 -ne 'test-image-hash' -or $row.bytes -ne 68719476736) {throw 'Full export differs'}
+    $row.userdata_sha256 -cne $sampleDigest -or $row.bytes -ne 68719476736) {throw 'Full export differs'}
 if ($usedSparse -or $row.Contains('sparse_file')) {throw 'Unexpected sparse mode'}
 Reset-Test
 Complete-Offline 'image' $PSScriptRoot $row $false $true
 if ($reads -ne 1 -or !$exported -or !$usedSparse -or !$row.sparse_file -or
-    $row.userdata_sha256 -ne 'test-image-hash' -or $row.bytes -ne 68719476736 -or
+    $row.userdata_sha256 -cne $sampleDigest -or $row.bytes -ne 68719476736 -or
     $receiptName -ne 'servicing.json') {throw 'Sparse export differs'}
 Reset-Test
 foreach ($helper in 'Get-WorkBytes','Complete-Offline') {
@@ -88,4 +94,19 @@ foreach ($defect in 'ntfs-primary.bin','ntfs-backup.bin','USERDATA.img','servici
     }
     if (!$caught -or $receiptName -or $exported) {throw "Issue not rejected: $defect"}
 }
-Write-Output 'PASS PowerShell syntax and service boundaries, three modes and six rejections'
+foreach ($issue in 'cim','short') {
+    foreach ($sparseOutput in $false,$true) {
+        Reset-Test
+        $script:badDigest=$issue
+        $caught=$false
+        try {Complete-Offline 'image' $PSScriptRoot $row $false $sparseOutput}
+        catch {
+            if ($_.Exception.Message -ne 'Expected exactly one USERDATA SHA-256 digest') {throw}
+            $caught=$true
+        }
+        if (!$caught -or $receiptName -or $row.Contains('userdata_sha256')) {
+            throw "Incorrect export digest accepted: $issue"
+        }
+    }
+}
+Write-Output 'PASS PowerShell syntax and service boundaries, three modes and ten rejections'

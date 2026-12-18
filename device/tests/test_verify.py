@@ -123,6 +123,16 @@ class MatchedSet(unittest.TestCase):
         self.assertEqual(out["sha256"]["USERDATA.img"], self.windows["userdata_sha256"])
         self.assertEqual(out["sha256"]["SYSTEM.tar/system.img"], digest(self.system))
 
+    def test_malformed_export_digest(self):
+        valid = self.windows["userdata_sha256"]
+        # A PowerShell cleanup cmdlet can emit a second object alongside the hash.
+        for bad in ([valid, {"Attached": False}], [valid], valid[:-1], None):
+            with self.subTest(bad=bad):
+                self.windows["userdata_sha256"] = bad
+                self.save()
+                with self.assertRaisesRegex(ValueError, "one USERDATA SHA-256 string"):
+                    verify.verify(*self.paths)
+
     def test_control_profile(self):
         self.media["profile"] = "SM-N976N-23H2-CONTROL6"
         self.windows["g76j_translation"] = True

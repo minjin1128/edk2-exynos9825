@@ -77,7 +77,7 @@ python -B device/verify.py --media $MediaOut --packages $Packages --windows $Win
 
 ## Verify the tooling without an image
 
-Run these tests from a PowerShell session at the repository root. The Python fixture checks a synthetic NTFS pair and 18 one-sided changes. The PowerShell fixture parses the entry points and runs only their output selection and capacity helpers with in-memory substitutes. It checks all three modes, incompatible switches, altered boot records and unexpected full-export artifacts. Neither test mounts storage.
+Run these tests from a PowerShell session at the repository root. The Python fixture checks a synthetic NTFS pair and 18 one-sided changes. The PowerShell fixture parses the entry points and runs only their output selection and capacity helpers with in-memory substitutes. It checks all three modes, incompatible switches, altered boot records, unexpected full-export artifacts and invalid digest output. Neither test mounts storage.
 
 ~~~powershell
 python -B device/windows/check.py
@@ -88,6 +88,6 @@ python -B device/windows/check.py
 
 The original 23H2 installation reached setup on the phone. It used an earlier six-core profile and earlier peripheral revisions. The later seven-core configuration, touch update, Wi-Fi tests and Mali diagnostics occurred on separate boots. See the [23H2 records](../../experimental/sec90-windows-23h2/observations.md) and [platform report](../../docs/PLATFORM.md).
 
-The public rebuild retains the fresh NTFS serial and regenerates storage bindings for it. The historical experiment matched a previously compiled storage driver. The final package set and pre-boot translation change are a new combination. The public scripts have undergone source and host checks. The complete Windows run and phone boot remain unverified.
+The public rebuild retains the fresh NTFS serial and regenerates storage bindings for it. The historical experiment matched a previously compiled storage driver. The final package set and pre-boot translation change are a new combination. An ARM64 Windows VM exercised the private image build and offline installation. See [the validation record](../VALIDATION.md) for tested versions, export verification and earlier receipt issues. The rebuilt files have not booted on a phone in these tests.
 
 The commands never select a phone, change a physical disk layout, install a driver on the running OS or edit the host boot store. Temporary drive letters and uniquely named offline registry mounts exist during servicing. On failure, preserve the stopped output and logs. Check that any scratch image and temporary registry hive have detached. An absent final receipt means the output is incomplete. Start the failed pass in a new directory and keep the earlier matched set for recovery.

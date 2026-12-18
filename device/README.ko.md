@@ -50,7 +50,11 @@ git rev-parse HEAD
 python3 -B reproduce.py --quick
 ~~~
 
-Windows에서 `python3`이 없다면 `python`을 사용합니다. Windows는 **ARM64 Windows 11 VM**, 관리자 권한의 네이티브 Windows PowerShell 5.1, Python 3.10 이상, Visual Studio ARM64 도구와 MSBuild, SDK·WDK `10.0.28000.0` 및 WDK 통합이 필요합니다. 아래 명령을 실행하는 **같은 셸**에서 `Get-Command MSBuild.exe`가 성공해야 합니다. [Windows 공간 요구량](windows/)과 [드라이버 빌드 환경](drivers/)도 확인하세요. 가상 디스크 두 개와 내보내기 공간을 합쳐 150 GiB 이상 여유를 권장합니다. 서명된 Windows 배포용 드라이버로 인증된 구성은 아닙니다.
+위 빠른 검사는 Ubuntu에서 실행합니다. Windows에서는 경로 길이 제한을 고려해 `C:\src`처럼 짧은 경로 아래에 복제하고 `python -B device/drivers/build.py --check`로 드라이버 소스를 먼저 확인하세요. Windows는 **ARM64 Windows 11 VM**, 관리자 권한의 네이티브 Windows PowerShell 5.1, Python 3.10 이상, Visual Studio ARM64 도구와 MSBuild, SDK·WDK `10.0.28000.0` 및 WDK 통합이 필요합니다. 아래 명령을 실행하는 **같은 셸**에서 `Get-Command MSBuild.exe`가 성공해야 합니다.
+
+`Get-ExecutionPolicy -List`와 `powershell.exe -NoProfile -Command Get-ExecutionPolicy`로 현재 셸과 서명용 하위 프로세스의 정책을 확인하세요. `Restricted` 또는 `AllSigned`이면 저장소의 미서명 스크립트가 차단됩니다. 검토한 로컬 스크립트를 실행할 수 있는 전용 개발 VM을 사용하세요.
+
+[Windows 공간 요구량](windows/)과 [드라이버 빌드 환경](drivers/)도 확인하세요. 가상 디스크 두 개와 내보내기 공간을 합쳐 150 GiB 이상 여유를 권장합니다. 서명된 Windows 배포용 드라이버로 인증된 구성은 아닙니다.
 
 Ubuntu 22.04 x86-64에서 다음을 준비합니다. 임시 폴더는 실행 가능해야 하며 경로에 공백이 없어야 합니다. Linux 쪽은 최소 12 GiB 여유를 권장합니다.
 
@@ -86,14 +90,14 @@ $WindowsOut = Join-Path $Work 'windows'
 .\device\windows\New-Base.ps1 -InstallWim "$ISO\sources\install.wim" -Out $Base -SerialKd
 ~~~
 
-`New-Base.ps1`은 **새 파일 기반 VHDX만** 초기화·포맷합니다. DISM 적용 후 BCDBoot로 EFI를 만들고 기본 로더의 장치 두 개를 `locate=\N976N23H2.ID`로 연결합니다. `base.json`이 생겨야 이 단계가 끝납니다. 아래 항목을 Linux의 `$HOME/n976n-private/base/`로 복사합니다.
+`New-Base.ps1`은 **새 파일 기반 VHDX만** 초기화·포맷합니다. DISM 적용 후 BCDBoot로 EFI를 만들고 기본 로더의 장치 두 개를 `locate=\N976N23H2.ID`로 연결합니다. `base.json`이 생겨야 이 단계가 끝납니다. 아래 항목을 Linux의 `$HOME/n976n-private/base/`로 복사합니다. 폴더 이름의 대소문자를 그대로 유지하세요.
 
 ~~~text
 base.json        bcd.json          esp-export/EFI/  (하위 파일 전체)
-ntfs-primary.bin ntfs-backup.bin   windows.vhdx     (마지막 파일은 Windows에만 보관 가능)
+ntfs-primary.bin ntfs-backup.bin
 ~~~
 
-`windows.vhdx`는 6단계에 필요합니다. 원본은 분리한 채 유지하세요. 나머지 항목만 Linux로 옮겨도 됩니다. BCD·부팅 섹터·로컬 영수증은 다른 사람에게 제공하지 마세요.
+`windows.vhdx`는 6단계에 필요합니다. Windows PC에 그대로 두고 가상 디스크를 분리한 상태로 유지하세요. BCD·부팅 섹터·로컬 영수증은 다른 사람에게 제공하지 마세요.
 
 ## 4. Ubuntu에서 SYSTEM과 BOOT TAR 생성
 
@@ -108,9 +112,20 @@ python3 -B device/media.py --base "$P/base" --template "$P/boot.img" \
   --profile g76j --jobs 4 --out "$P/media"
 ~~~
 
-[LineageOS d2x 배포처](https://download.lineageos.org/devices/d2x/builds)에서 입수한 다른 템플릿은 **실험용**입니다. 배포자가 제공한 해시를 별도로 확인한 경우에만 `--other-d2x-sha256 <확인한 SHA-256>`을 붙이세요. 55 MiB, Android 16 d2x, v1/2048, 기존 주소·명령행, 램디스크 형식과 크기, 기존 AVB NONE 구조·해시를 검사합니다. 다른 모델이나 서명된 원본은 거부합니다. 형식 검사만으로 실기 수용 여부는 판정할 수 없습니다.
+위 `media.py` 명령은 2026-10-04 원본 전용입니다. [LineageOS d2x 배포처](https://download.lineageos.org/devices/d2x/builds)에서 입수한 다른 템플릿은 **실험용**입니다. 배포자가 제공한 해시를 별도로 확인한 경우에만 `--other-d2x-sha256 <확인한 SHA-256>`을 붙이세요. 55 MiB, Android 16 d2x, v1/2048, 기존 주소·명령행, 램디스크 형식과 크기, 기존 AVB NONE 구조·해시를 검사합니다. 다른 모델이나 서명된 원본은 거부합니다. 형식 검사만으로 실기 수용 여부는 판정할 수 없습니다.
 
-`media.json`, `BOOT.tar`, `SYSTEM.img`, `SYSTEM.tar`가 모두 있어야 합니다. 출력 폴더 전체를 Windows의 `$Media`로 복사합니다. 펌웨어에는 이 BCD, 원본 부팅 관리자·글꼴, NTFS 부팅 섹터에서 생성한 값이 들어갑니다. 다시 포맷했다면 3단계부터 새 세트를 만드세요.
+공개 당시 다시 구할 수 있었던 예시는 [2026-12-13 d2x BOOT](https://mirrorbits.lineageos.org/full/d2x/20261213/boot.img)입니다. [LineageOS 배포 목록](https://download.lineageos.org/api/v2/devices/d2x/builds)에서 `filename`이 `boot.img`인 항목의 `filepath`와 `sha256`을 대조하세요. 해당 일자 파일에만 아래 명령을 사용합니다. 배포처에서 이전 빌드를 내린 경우 다른 날짜 파일에 이 해시를 재사용할 수 없습니다.
+
+~~~sh
+HASH=ed4dd8199cfc0a78382fcee5e195d44fb0892f1993ad49f1a9a68cf7da7fa884
+echo "$HASH  $P/boot.img" | sha256sum -c - &&
+python3 -B device/media.py --base "$P/base" --template "$P/boot.img" \
+  --other-d2x-sha256 "$HASH" --profile g76j \
+  --boot-sdi "$P/iso/boot/boot.sdi" --boot-wim "$P/iso/sources/boot.wim" \
+  --jobs 4 --out "$P/media"
+~~~
+
+두 BOOT 예시 중 한 가지만 실행합니다. **같은 원본으로 다시 빌드해도** FAT 디렉터리의 시간 정보 등으로 SYSTEM 전체 해시가 바뀔 수 있습니다. PC의 `verify.py`가 해당 실행의 `media.json`을 기준으로 해시를 대조합니다. 매번 같은 실행에서 나온 BOOT와 SYSTEM을 함께 사용하세요. `media.json`, `BOOT.tar`, `SYSTEM.img`, `SYSTEM.tar`가 모두 있어야 합니다. 출력 폴더 전체를 Windows의 `$Media`로 복사합니다. 펌웨어에는 이 BCD, 원본 부팅 관리자·글꼴, NTFS 부팅 섹터에서 생성한 값이 들어갑니다. 다시 포맷했다면 3단계부터 새 세트를 만드세요.
 
 ## 5. Windows에서 저장장치 바인딩과 드라이버 빌드
 
@@ -124,7 +139,7 @@ python -B device/drivers/build.py --storage-source $Storage --out $Packages
 if ($LASTEXITCODE) { throw 'Driver build failed' }
 ~~~
 
-기본 여섯 패키지는 UFS HIDDEN1 `.18`, GPIO, 터치, 버튼, 배터리, Mali MMU6 `.16`입니다. Wi-Fi가 필요하면 마지막 Python 명령에 `--wifi-stock D:\N976N\wifi`를 추가합니다. 배터리 제어와 Mali 진단을 생략하려면 `--omit battery --omit mali`를 추가합니다. [버전·ACPI ID·기능 한계](drivers/)를 확인하세요. MMU6는 진단용이며 WDDM 가속은 제공하지 않습니다.
+빌드와 설치에 쓰는 개발 인증서는 로컬에서 새로 생성됩니다. 이 설치의 Windows 로더는 테스트 서명을 사용합니다. 기본 여섯 패키지는 UFS HIDDEN1 `.18`, GPIO, 터치, 버튼, 배터리, Mali MMU6 `.16`입니다. Wi-Fi가 필요하면 마지막 Python 명령에 `--wifi-stock D:\N976N\wifi`를 추가합니다. 배터리 제어와 Mali 진단을 생략하려면 `--omit battery --omit mali`를 추가합니다. [버전·ACPI ID·기능 한계](drivers/)를 확인하세요. MMU6는 진단용이며 WDDM 가속은 제공하지 않습니다.
 
 ## 6. 드라이버 설치와 세 이미지 대조
 
@@ -135,5 +150,7 @@ if ($LASTEXITCODE) { throw 'Do not use an unmatched set' }
 ~~~
 
 드라이버는 첫 부팅 **전에** 복사본에 설치됩니다. [DISM 오프라인 드라이버 설치](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/add-and-remove-drivers-to-an-offline-windows-image?view=windows-11) 후 DriverStore, ACPI 연결, UFS 부팅 서비스와 개발 인증서를 대조합니다. `-G76JTranslation`은 실기에서 나중에 적용했던 x86·x64 정책을 새 설치에 미리 지정합니다. `-SparseFile`은 PC의 NTFS 빈 공간만 아낍니다. 결과는 **64 GiB raw**이며 Android sparse 형식으로 해석하면 안 됩니다. 이 옵션 없이도 동일한 형식으로 내보냅니다. `-ServiceOnly`는 설치 대조까지만 하고 `preflight.json`을 기록합니다.
+
+`servicing.json`의 `userdata_sha256`은 소문자 16진수 64자리 한 개여야 합니다. 초기 버전에서는 디스크 분리 정보가 함께 저장돼 검사가 실패할 수 있습니다. 이 경우 업데이트한 스크립트로 `$WindowsOut`을 새 경로로 지정해 6단계를 다시 실행하세요. 기존 기록에서 값을 꺼내 수동으로 수정하면 안 됩니다.
 
 [실기 적용과 중단 시 복구](DEPLOYMENT.md)를 읽고 `matched.json`이 나온 한 세트만 취급하세요. 폴더의 일부 파일만 생긴 경우나 오류가 난 경우에는 새 경로에서 해당 단계를 다시 시작합니다. 이전 세트에 덮어쓰지 마세요.

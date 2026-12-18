@@ -215,6 +215,10 @@ def verify(media, packages, windows):
     manifest, hashes["media.json"] = receipt(media / "media.json")
     build, hashes["packages.json"] = receipt(packages / "packages.json")
     service, hashes["servicing.json"] = receipt(windows / "servicing.json")
+    # Refuse malformed receipts before the full 64 GiB scan.
+    digest_text = service.get("userdata_sha256")
+    check(isinstance(digest_text, str) and re.fullmatch("[0-9a-f]{64}", digest_text),
+          "Expected one USERDATA SHA-256 string in servicing.json. Re-run offline installation in a fresh directory.")
     check(manifest["profile"] in ("SM-N976N-23H2-G76J", "SM-N976N-23H2-CONTROL6"),
           "Different media profile")
     if manifest["profile"].endswith("CONTROL6"):

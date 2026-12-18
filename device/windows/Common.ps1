@@ -119,5 +119,8 @@ function Read-Image([string]$path,[string]$dir,[bool]$export,[bool]$sparse=$fals
             }
             return $digest
         }
-    } finally { Dismount-DiskImage -ImagePath $path }
+    } finally {
+        # The success stream is the return value of Read-Image. Keep CIM objects out.
+        Dismount-DiskImage -ImagePath $path | Out-Null
+    }
 }

@@ -17,11 +17,11 @@ The Windows volume defines the identity that both UEFI and the boot disk driver 
 
 ## Prerequisites
 
-Use the same Git commit in both environments. Run from the repository root. Start with a fresh directory for each output. Keep files private, including the receipts, which can identify a volume.
+Use the same Git commit in both environments. On Windows, clone under a short path such as `C:\src` and run `python -B device/drivers/build.py --check` before starting. Run from the repository root. Start with a fresh directory for each output. Keep files private, including the receipts, which can identify a volume.
 
 - Supply your own Windows 11 **23H2 ARM64 22631.7714 Korean Pro**, `sources/install.wim` index 3, `boot/boot.sdi` and `sources/boot.wim`. Check [profile.json](profile.json). The loader, fonts and WIM must match the firmware profile. No Windows download or license is included.
-- Supply your own LineageOS d2x `boot.img`. The historical template came from the 2026-10-04 build. Its recorded mirror no longer served the file when checked. The normal path requires the exact SHA-256 in the profile. For an **untested** alternate [d2x build](https://download.lineageos.org/devices/d2x/builds), supply the independently verified digest with `--other-d2x-sha256 HEX`. The packer still checks the device fingerprint, Android 16, 55 MiB v1 layout, header addresses, command line, gzip ramdisk bounds and unsigned AVB hash structure. It cannot authenticate a vendor or establish bootloader acceptance.
-- Use a dedicated Windows 11 ARM64 development VM. Install Python 3.10+, Visual Studio with ARM64 C++ tools, WDK integration, SDK and WDK 10.0.28000.0. Use elevated native Windows PowerShell 5.1 with MSBuild.exe on PATH. Allow 150 GiB free on a local NTFS volume for the regular path. See [storage options](windows/) for smaller workspaces. Only run reviewed scripts under your organization's execution policy.
+- Supply your own LineageOS d2x `boot.img`. The historical template came from the 2026-10-04 build. Its recorded mirror no longer served the file when checked. The normal path requires the exact SHA-256 in the profile. For a **hardware-unverified** alternate [d2x build](https://download.lineageos.org/devices/d2x/builds), supply the independently verified digest with `--other-d2x-sha256 HEX`. The packer still checks the device fingerprint, Android 16, 55 MiB v1 layout, header addresses, command line, gzip ramdisk bounds and unsigned AVB hash structure. It cannot authenticate a vendor or establish bootloader acceptance.
+- Use a dedicated Windows 11 ARM64 development VM. Install Python 3.10+, Visual Studio with ARM64 C++ tools, WDK integration, SDK and WDK 10.0.28000.0. Use elevated native Windows PowerShell 5.1 with MSBuild.exe on PATH. Allow 150 GiB free on a local NTFS volume for the regular path. See [storage options](windows/) for smaller workspaces. Check `Get-ExecutionPolicy -List` and `powershell.exe -NoProfile -Command Get-ExecutionPolicy`. Both the current shell and the signing subprocess need permission to run reviewed, locally checked-out, unsigned scripts.
 - Use an Ubuntu 22.04 x86-64 build host with room for at least 12 GiB of work and executable temporary storage. Follow [the toolchain and four submodule steps](../docs/REPRODUCE.md) first. The private build additionally needs dosfstools, mtools and the hive reader shown below.
 
 ## 1. Create the base in Windows
@@ -55,7 +55,9 @@ python3 -B device/media.py --profile g76j --jobs 4 --base "$P/base" \
   --boot-wim "$P/iso/sources/boot.wim" --out "$P/media"
 ~~~
 
-Wait for `media.json`. The builder compares the FAT32 payloads with their sources, derives the FAT12 and volume headers, compiles the DSDT and firmware, checks the linked payloads and reopens both archives. Copy the **entire** resulting `media` directory back to `$Media` in Windows.
+One alternate available at the time of testing was the [2026-12-13 d2x boot image](https://mirrorbits.lineageos.org/full/d2x/20261213/boot.img). Its [published metadata](https://download.lineageos.org/api/v2/devices/d2x/builds) gave SHA-256 `ed4dd8199cfc0a78382fcee5e195d44fb0892f1993ad49f1a9a68cf7da7fa884`. For that file only, add `--other-d2x-sha256 ed4dd8199cfc0a78382fcee5e195d44fb0892f1993ad49f1a9a68cf7da7fa884` to the command. Build retention is limited. Only compare against the digest for the exact file and date.
+
+Wait for `media.json`. Pair BOOT and SYSTEM from the same run. FAT directory timestamps can change the SYSTEM digest in `media.json` even if you reuse the same source files. The local verifier checks it again before producing a readback plan. The builder compares the FAT32 payloads with their sources, derives the FAT12 and volume headers, compiles the DSDT and firmware, checks the linked payloads and reopens both archives. Copy the **entire** resulting `media` directory back to `$Media` in Windows.
 
 ## 3. Build and install the drivers in Windows
 

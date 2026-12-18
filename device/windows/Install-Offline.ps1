@@ -39,7 +39,11 @@ function Complete-Offline([string]$ImagePath,[string]$Directory,$Record,[bool]$L
         Write-Receipt (Join-Path $Directory 'preflight.json') $Record
         return
     }
-    $Record.userdata_sha256=Read-Image $ImagePath $Directory $true $Sparse
+    $digest=Read-Image $ImagePath $Directory $true $Sparse
+    if ($digest -isnot [string] -or $digest -cnotmatch '\A[0-9a-f]{64}\z') {
+        throw 'Expected exactly one USERDATA SHA-256 digest'
+    }
+    $Record.userdata_sha256=$digest
     if ($Sparse) {$Record.sparse_file=$true}
     $Record.bytes=68719476736
     Write-Receipt (Join-Path $Directory 'servicing.json') $Record
@@ -275,7 +279,7 @@ try {
         } finally { $w.Close() }
     }
     if (@($result.packages | Where-Object {!$_.binding_checked}).Count) {throw 'An offline package binding was not verified'}
-} finally { Dismount-DiskImage -ImagePath $target }
+} finally { Dismount-DiskImage -ImagePath $target | Out-Null }
 $result.packages_sha256=Hash $manifestPath
 $result.storage_inputs_sha256=$manifest.storage_inputs_sha256
 $result.marker_sha256=$bcd.marker_sha256
