@@ -28,7 +28,7 @@ Use a 64-bit little-endian Linux or macOS host with Clang, Clang++, the AArch64 
 ```sh
 sudo apt-get update
 sudo apt-get install -y git ca-certificates python3 python3-distutils build-essential \
-  uuid-dev clang llvm lld libclang-rt-14-dev acpica-tools
+  uuid-dev clang llvm lld libclang-common-14-dev acpica-tools
 ```
 
 Initialize only the EDK II header tree for this step. On macOS, use the command line developer tools and a current Python 3.
