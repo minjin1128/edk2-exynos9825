@@ -1,5 +1,7 @@
 # Reproduce Phase 1
 
+[순정 단말 준비와 원복](../device/stock/README.ko.md) · [Starting on stock Android](../device/stock/) · [GPT and transfer reference](../device/stock/OPERATIONS.md)
+
 For BOOT.tar, SYSTEM, USERDATA and offline driver installation, use the [device guide](../device/) · [한국어 실기 재현](../device/README.ko.md). This page covers the media-free path.
 
 [English overview](../README.md) · [한국어 안내](../README.ko.md) · [Firmware internals](../firmware/g76j/) · [Test workflow](../.github/workflows/reproduce.yml)

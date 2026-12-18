@@ -6,6 +6,8 @@
 
 **1차 개발을 종료했습니다.** 삼성 **SM-N976N**에서 EDK II 기반 UEFI로 Windows 11 23H2 ARM64 바탕화면에 진입했습니다. Windows가 논리 프로세서 **7개**와 성능 등급 3개를 인식했습니다. 여러 부팅에서 UFS 읽기·쓰기, 터치 입력과 Wi-Fi 송수신도 확인했습니다.
 
+**순정 단말에서 시작하신다면 [순정 준비부터 Android 원복까지](device/stock/README.ko.md)를 먼저 읽어 주세요.** 잠금 해제 전 백업, TWRP 진입, SYSTEM의 GPT 유형 전환, Windows 설치와 복구를 순서대로 설명합니다. [현장 대조표](device/stock/OPERATIONS.md)에는 내 백업으로 PC에서 먼저 연습하는 방법과 중단 지점별 원복 순서가 있습니다. 전체 왕복 과정은 실기 미검증입니다.
+
 **직접 설치용 파일을 만드실 분은 [SM-N976N 실기 재현 가이드](device/README.ko.md)부터 읽어 주세요.** 각자 준비한 Windows와 d2x 부팅 원본으로 BOOT TAR, SYSTEM, USERDATA를 만들고 같은 디스크에 맞춘 ARM64 드라이버를 오프라인으로 설치합니다. [검증 범위](device/VALIDATION.md)와 복구 조건을 먼저 확인하세요.
 
 아래 빠른 검사는 Windows 원본이 필요 없습니다. 이 경로의 연구용 ELF에는 부팅 파일이 빠져 있어 단말에 쓸 수 없습니다.

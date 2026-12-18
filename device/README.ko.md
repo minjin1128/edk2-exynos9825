@@ -2,6 +2,8 @@
 
 [English](README.md) · [검증 범위](VALIDATION.md) · [실기 관측 기록](../docs/PLATFORM.md) · [Windows 없이 시험하기](../docs/REPRODUCE.md)
 
+순정 Android라면 [잠금 해제 전 준비와 복구 계획](stock/README.ko.md)을 먼저 확인하세요. 아래 2~6단계의 PC 작업은 순정 상태에서 끝낼 수 있습니다. 1단계의 `check_layout.py`는 [SYSTEM을 ESP로 전환한 뒤](stock/README.ko.md#gpt) 실기 전송 직전에 사용합니다.
+
 **대상은 Exynos 9825를 탑재한 한국판 Galaxy Note10+ 5G SM-N976N입니다.** 본인의 Windows 원본에서 Windows를 꺼내 새 디스크를 만들고, 그 디스크를 인식하는 UEFI와 저장장치 드라이버를 함께 빌드합니다. 단말 연결 없이 마지막 검증까지 진행할 수 있습니다.
 
 > [!CAUTION]

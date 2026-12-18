@@ -19,12 +19,24 @@ python3 -B reproduce.py --sanitize --firmware
 
 | Test | Acceptance |
 | --- | --- |
-| Media and layout | 22 tests across synthetic GPT snapshots, 4Kn FAT construction and readback, FAT12 binding, template opt-in, single-member TAR handling, pairing and range checks |
+| Media and layout | 27 tests across synthetic GPT snapshots, transition and recovery states, 4Kn FAT construction and readback, FAT12 binding, template opt-in, single-member TAR handling, pairing and range checks |
 | Windows geometry | 18 asymmetric NTFS boot sector mutations rejected |
 | Storage | Six tests. Production C admission checks accept both synthetic volume pairs and reject 80 mutations |
 | Windows script boundaries | `device/windows/Test-ServiceBoundary.ps1` exercises three output modes and ten rejection cases using mocks, including unexpected output from the virtual disk cleanup command |
 | Driver staging | Verify the source inventory and G76J resource IDs. Wi-Fi waits for owner-supplied files |
 | Firmware | Link both profiles, check the ACPI inputs and validate the linked payloads. Media-free builds deliberately reject a zero NTFS serial and the linker may drop unused tables |
+
+## Stock setup and rollback
+
+Run `python3 -B -m unittest discover -s device/tests -p 'test_stock.py' -v` to isolate the five [file-only tests](tests/test_stock.py). The [operator reference](stock/OPERATIONS.md) distinguishes a computed plan from a fresh phone capture.
+
+| Evidence | Result and limit |
+| --- | --- |
+| Public synthetic cases | Four one-sector steps, nine known states including rollback, both directions, wrong boundaries, torn changes, unrelated drift and overwrite refusal. No device transport. |
+| Ubuntu 22.04 documentation rehearsal | Parsed all Bash blocks. Used mock reads for the initial and existing ESP paths. Tested truncated captures, all eight rollback routes, sparse test files at indices 0, 511, 512, 519 and 520, and rejection of wrong hashes, reused outputs and out-of-range indices. No ADB connection or real media. |
+| Local comparison with archived device data | Recomputed the ESP pair from the original 24 KiB and 20 KiB files. Exactly 48 bytes changed across four sectors in that pair. Both resulting edges matched a later recovery readback byte for byte. All nine predicted pairs matched the archived plan. This does not demonstrate interruption tolerance or a physical reverse transition. |
+| Prior phone observations | The SYSTEM type change was performed on a phone already containing Windows files. A separate 23H2 transfer verified 521 ranges and reached six-core setup. The stock firmware restoration and Android boot predate the GPT change. |
+| Untested | A locked retail phone through this public build and back to Android, post-conversion Odin recovery, power loss at sector boundaries, other capacities and firmware revisions. |
 
 ## Private build checks
 

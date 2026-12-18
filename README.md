@@ -6,6 +6,8 @@
 
 **Phase 1 is closed.** A Samsung **SM-N976N** running experimental EDK II firmware reached the Windows 11 23H2 ARM64 desktop with **seven logical processors**. We observed three scheduling classes, native UFS I/O, touch input and Wi-Fi traffic across several boots. The first Mali-G76 memory job remains unverified on the phone.
 
+**Starting with stock Android?** Read [from a locked SM-N976N to Windows and back](device/stock/) before unlocking. See the [operator reference](device/stock/OPERATIONS.md) for backup checks, a file-only GPT rehearsal, transfer order and recovery at each boundary. The full round trip has not been tested on hardware.
+
 **Building for a phone?** Start with the [SM-N976N device guide](device/) · [한국어 실기 재현](device/README.ko.md). Supply your own Windows and d2x boot media. Build BOOT.tar, SYSTEM and USERDATA, install the volume-bound ARM64 drivers offline, and verify the matched set. Review the [validation limits](device/VALIDATION.md) before using the results.
 
 The quick checks below work without Windows or a phone. The research ELF omits the boot files and volume identity. **Never flash the research ELF.**

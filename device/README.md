@@ -2,6 +2,8 @@
 
 **[한국어 실기 재현 가이드](README.ko.md)** · [Validation record](VALIDATION.md) · [Deployment and recovery](DEPLOYMENT.md) · [Historical device evidence](../docs/PLATFORM.md)
 
+Starting on [stock Android](stock/)? Prepare backups and recovery before unlocking. Finish the PC build through `matched.json` first. Use `check_layout.py` on the phone's GPT captures after [the ESP transition](stock/OPERATIONS.md#plan) and before transferring the files.
+
 The Windows volume defines the identity that both UEFI and the boot disk driver must recognize. Create it first. Keep every output from a run together.
 
 | Stage | Run on | Result |
