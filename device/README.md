@@ -24,6 +24,25 @@ Use the same Git commit in both environments. On Windows, clone under a short pa
 - Use a dedicated Windows 11 ARM64 development VM. Install Python 3.10+, Visual Studio with ARM64 C++ tools, WDK integration, SDK and WDK 10.0.28000.0. Use elevated native Windows PowerShell 5.1 with MSBuild.exe on PATH. Allow 150 GiB free on a local NTFS volume for the regular path. See [storage options](windows/) for smaller workspaces. Check `Get-ExecutionPolicy -List` and `powershell.exe -NoProfile -Command Get-ExecutionPolicy`. Both the current shell and the signing subprocess need permission to run reviewed, locally checked-out, unsigned scripts.
 - Use an Ubuntu 22.04 x86-64 build host with room for at least 12 GiB of work and executable temporary storage. Follow [the toolchain and four submodule steps](../docs/REPRODUCE.md) first. The private build additionally needs dosfstools, mtools and the hive reader shown below.
 
+### Identify the Windows media
+
+The original ISO was named `22631.7714.261112-1712.23H2_NI_RELEASE_SVC_IM_CLIENTMULTI_A64FRE_KO-KR.ISO` and measured 8,617,381,888 bytes. The name is a reference only. Two WIMs for the same build can have different hashes. To check before creating a disk, set the drive letter of your own mounted ISO below. Stop on a mismatch and keep the reference digests unchanged.
+
+~~~powershell
+$ISO = 'E:\'
+$ProfileData = Get-Content -Raw -LiteralPath .\device\profile.json | ConvertFrom-Json
+$Expected = [ordered]@{
+    'boot\boot.sdi' = $ProfileData.files.'boot/boot.sdi'.sha256
+    'sources\boot.wim' = $ProfileData.files.'sources/boot.wim'.sha256
+    'sources\install.wim' = $ProfileData.install_wim
+}
+foreach ($File in $Expected.Keys) {
+    $Actual = Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $ISO $File) -ErrorAction Stop
+    if ($Actual.Hash -ne $Expected[$File]) { throw "Windows input mismatch: $File" }
+    Write-Host "OK $File"
+}
+~~~
+
 ## 1. Create the base in Windows
 
 The main example targets the later G76J seven-processor configuration with a KD1 serial debugger. It requires the UART setup described in [the deployment notes](DEPLOYMENT.md). The original first setup used six processors. To reconstruct that configuration, **omit** `-SerialKd`, set `--profile control` in step 2, append `--omit battery --omit mali` to the driver build and omit `-G76JTranslation`. Keep the two builds separate. Both are new combinations of existing work.
@@ -36,7 +55,7 @@ $Storage = Join-Path $Work 'storage-source'
 $Packages = Join-Path $Work 'packages'
 $Output = Join-Path $Work 'windows'
 Get-Command MSBuild.exe
-.\device\windows\New-Base.ps1 -InstallWim E:\sources\install.wim -Out $Base -SerialKd
+.\device\windows\New-Base.ps1 -InstallWim "$ISO\sources\install.wim" -Out $Base -SerialKd
 ~~~
 
 Create the parent `D:\N976N` beforehand. Leave `windows.vhdx` detached on Windows. Copy `base.json`, `bcd.json`, `ntfs-primary.bin`, `ntfs-backup.bin` and the entire `esp-export` tree to `$HOME/n976n-private/base/` in Ubuntu. Retain the EFI file names and case. Put the setup SDI and WIM under `iso/` using the original relative names.

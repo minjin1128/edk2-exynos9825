@@ -29,7 +29,7 @@
 python3 -B device/check_layout.py --first /private/first.bin --last /private/last.bin
 ~~~
 
-종료 코드 `0`만 다음 단계의 실기 레이아웃 조건을 만족합니다. `3`이면 HIDDEN1이 숨겨야 할 Android 영역 일부가 보일 수 있습니다. 다른 오류나 파일 부재 시 단말 적용을 중단하세요. 이 검사로 PIT 일치나 실제 대상 기기의 신원을 보장할 수는 없습니다.
+과거 실기에서 저장한 이식용 GPT는 이 검사를 통과했고, SYSTEM 유형이 Basic Data인 이전 기록은 거부됐습니다. 종료 코드 `0`만 다음 단계의 실기 레이아웃 조건을 만족합니다. `3`이면 HIDDEN1이 숨겨야 할 Android 영역 일부가 보일 수 있습니다. 다른 오류나 파일 부재 시 단말 적용을 중단하세요. 이 검사로 PIT 일치나 실제 대상 기기의 신원을 보장할 수는 없습니다.
 
 | 4 KiB LUN0 | GPT 번호 | 시작 LBA | 물리 블록 수 | 사용할 앞부분 |
 | --- | ---: | ---: | ---: | ---: |
@@ -75,13 +75,33 @@ python3 -B reproduce.py --quick
 python3 -B -m unittest discover -s device/tests
 ~~~
 
+### 내 Windows 원본이 맞는지 확인하기
+
+실기 기록에 남은 ISO 이름은 `22631.7714.261112-1712.23H2_NI_RELEASE_SVC_IM_CLIENTMULTI_A64FRE_KO-KR.ISO`이고 크기는 8,617,381,888바이트입니다. **파일 이름은 식별을 돕는 참고용입니다.** 저장소에는 이 파일이나 다운로드 링크가 없습니다. 같은 빌드 표시라도 파일이 다시 압축되면 해시가 달라질 수 있습니다.
+
+Windows에서 원본을 연 드라이브를 `E:\` 대신 지정하세요. 다음 검사는 가상 디스크를 만들기 전에 필요한 세 파일의 SHA-256을 [저장소의 값](profile.json)과 대조합니다. 셋 중 하나라도 다르면 해당 원본은 이 절차의 검증 범위 밖입니다. 해시 표를 바꿔 진행하지 마세요.
+
+~~~powershell
+$ISO = 'E:\'
+$ProfileData = Get-Content -Raw -LiteralPath .\device\profile.json | ConvertFrom-Json
+$Expected = [ordered]@{
+    'boot\boot.sdi' = $ProfileData.files.'boot/boot.sdi'.sha256
+    'sources\boot.wim' = $ProfileData.files.'sources/boot.wim'.sha256
+    'sources\install.wim' = $ProfileData.install_wim
+}
+foreach ($File in $Expected.Keys) {
+    $Actual = Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $ISO $File) -ErrorAction Stop
+    if ($Actual.Hash -ne $Expected[$File]) { throw "Windows input mismatch: $File" }
+    Write-Host "OK $File"
+}
+~~~
+
 ## 3. Windows 원본에서 베이스 생성
 
 실기의 최초 OOBE는 물리 CPU 0–5에서 진행했고 이후 7코어 G76J에 도달했습니다. **새 디스크에 G76J를 처음부터 적용한 결과는 실기 미검증**입니다. 예제의 주 경로는 최신 G76J와 KD1입니다. KD1은 부팅 전부터 VBUS 없는 UART 케이블과 시리얼 디버거 연결을 전제로 합니다. 해당 환경이 없다면 `-SerialKd`를 빼고 4단계에서 `--profile control`, 5단계에서 `--omit battery --omit mali`, 6단계에서 `-G76JTranslation` 생략으로 [6코어 재구성](control/)을 선택할 수 있습니다. 이 재구성도 새 후보입니다. 두 구성을 한 디렉터리에 섞지 마세요.
 
 ~~~powershell
 $Work = 'D:\N976N'
-$ISO = 'E:\'
 $Base = Join-Path $Work 'base'
 $Media = Join-Path $Work 'media'
 $Storage = Join-Path $Work 'storage-source'
@@ -150,6 +170,8 @@ if ($LASTEXITCODE) { throw 'Do not use an unmatched set' }
 ~~~
 
 드라이버는 첫 부팅 **전에** 복사본에 설치됩니다. [DISM 오프라인 드라이버 설치](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/add-and-remove-drivers-to-an-offline-windows-image?view=windows-11) 후 DriverStore, ACPI 연결, UFS 부팅 서비스와 개발 인증서를 대조합니다. `-G76JTranslation`은 실기에서 나중에 적용했던 x86·x64 정책을 새 설치에 미리 지정합니다. `-SparseFile`은 PC의 NTFS 빈 공간만 아낍니다. 결과는 **64 GiB raw**이며 Android sparse 형식으로 해석하면 안 됩니다. 이 옵션 없이도 동일한 형식으로 내보냅니다. `-ServiceOnly`는 설치 대조까지만 하고 `preflight.json`을 기록합니다.
+
+성공하면 `matched.json`에 USERDATA 512개, SYSTEM 8개, BOOT 1개로 **총 521개의 대조 범위**가 기록됩니다. 이 값은 PC가 계산한 기준입니다. 실제 쓰기 결과는 단말에서 새로 읽은 파일로 대조해야 합니다.
 
 `servicing.json`의 `userdata_sha256`은 소문자 16진수 64자리 한 개여야 합니다. 초기 버전에서는 디스크 분리 정보가 함께 저장돼 검사가 실패할 수 있습니다. 이 경우 업데이트한 스크립트로 `$WindowsOut`을 새 경로로 지정해 6단계를 다시 실행하세요. 기존 기록에서 값을 꺼내 수동으로 수정하면 안 됩니다.
 
