@@ -1,0 +1,35 @@
+{
+  "iso": "ad712b2511e72d3ad96c068a303c00b5e08caf7f34c97d013337a0da8f72389f",
+  "install_wim": "68b01574dfd3457513206e706490c0a0727cf927677fbccc1d17065465b9845e",
+  "boot_template": "778df78d3d831fce33096c497b21287a74fb925336e8635d8aa5ee5408aa8424",
+  "files": {
+    "EFI/Boot/bootaa64.efi": {
+      "bytes": 1886208,
+      "sha256": "e2ce0a473287e57b0b473ba31a2eb6bb181c4727736a6dae94601b80f163897d"
+    },
+    "EFI/Microsoft/Boot/Fonts/segmono_boot.ttf": {
+      "bytes": 45852,
+      "sha256": "34997e80bdcb05f8a383ab6ca489ed47e055dbc721857e03d90dd9ec1d8e32e8"
+    },
+    "EFI/Microsoft/Boot/Fonts/segoe_slboot.ttf": {
+      "bytes": 102980,
+      "sha256": "ce33899178c32f10d6ae7450819fcf15d750a8970d13e57f6dae45a3923b4607"
+    },
+    "EFI/Microsoft/Boot/Fonts/wgl4_boot.ttf": {
+      "bytes": 50080,
+      "sha256": "0f67d9d8abd0d73747544b184d4319aa337d178b44afb9e8b04fa06c2db4a4e8"
+    },
+    "EFI/Microsoft/Boot/bootmgfw.efi": {
+      "bytes": 1886208,
+      "sha256": "e2ce0a473287e57b0b473ba31a2eb6bb181c4727736a6dae94601b80f163897d"
+    },
+    "boot/boot.sdi": {
+      "bytes": 3170304,
+      "sha256": "cd2c00ce027687ce4a8bdc967f26a8ab82f651c9becd703658ba282ec49702bd"
+    },
+    "sources/boot.wim": {
+      "bytes": 836884868,
+      "sha256": "7cdb61fef87c9b83724b5945092576273ecb4111ce54fa6984b3acb578be3418"
+    }
+  }
+}

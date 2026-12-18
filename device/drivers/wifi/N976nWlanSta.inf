@@ -1,0 +1,56 @@
+; SPDX-License-Identifier: MIT
+[Version]
+Signature="$WINDOWS NT$"
+Class=Net
+ClassGuid={4d36e972-e325-11ce-bfc1-08002be10318}
+Provider=%Provider%
+DriverVer=12/14/2026,0.90.4.26
+CatalogFile=N976nWlanSta.cat
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTarm64.10.0...22000
+[Models.NTarm64.10.0...22000]
+%Device%=Station,ACPI\N97W0005
+[Station.NT]
+CopyFiles=DriverCopy
+Characteristics=0x84
+BusType=0
+*IfType=71
+*MediaType=16
+*PhysicalMediaType=9
+*IfConnectorPresent=1
+*ConnectionType=1
+*DirectionType=0
+*AccessType=2
+*HardwareLoopback=0
+AddReg=Ndi
+[Ndi]
+HKR,Ndi,Service,0,"N976nWlanSta"
+HKR,Ndi\Interfaces,UpperRange,0,"ndis5"
+HKR,Ndi\Interfaces,LowerRange,0,"wlan,ethernet"
+HKR,,NumberOfNetworkInterfaces,0x00010001,1
+
+[Station.NT.Services]
+AddService=N976nWlanSta,0x00000002,Service
+[Station.NT.Wdf]
+KmdfService=N976nWlanSta,Framework
+[Framework]
+KmdfLibraryVersion=1.33
+[Service]
+DisplayName=%Device%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\N976nWlanSta.sys
+[DriverCopy]
+N976nWlanSta.sys
+[DestinationDirs]
+DriverCopy=13
+[SourceDisksNames]
+1=%Device%,,,
+[SourceDisksFiles]
+N976nWlanSta.sys=1
+[Strings]
+Provider="N976N Development"
+Device="SM-N976N Broadcom BCM4375 Wi-Fi"

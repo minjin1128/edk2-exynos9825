@@ -1,0 +1,38 @@
+; SPDX-License-Identifier: MIT
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%Provider%
+DriverVer=12/09/2026,0.90.1.1
+CatalogFile=N976nKeyGpio.cat
+PnpLockdown=1
+[Manufacturer]
+%Provider%=Models,NTarm64.10.0...19041
+[Models.NTarm64.10.0...19041]
+%Device%=Control,ACPI\NNBK0090
+[Control.NT]
+CopyFiles=DriverCopy
+[Control.NT.Services]
+AddService=N976nKeyGpio,0x00000002,Service
+[Control.NT.Wdf]
+KmdfService=N976nKeyGpio,Framework
+[Framework]
+KmdfLibraryVersion=1.15
+[Service]
+DisplayName=%Device%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\N976nKeyGpio.sys
+[DriverCopy]
+N976nKeyGpio.sys
+[DestinationDirs]
+DriverCopy=13
+[SourceDisksNames]
+1=%Device%,,,
+[SourceDisksFiles]
+N976nKeyGpio.sys=1
+[Strings]
+Provider="N976N Development"
+Device="N976N volume and side key interrupt controller"

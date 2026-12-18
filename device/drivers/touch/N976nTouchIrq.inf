@@ -1,0 +1,86 @@
+; SEC90 GPIO sensor and HSI controller interrupt touch endpoint.
+;
+;
+;Copyright (c) Microsoft Corporation All rights Reserved
+;Copyright (C) Microsoft Corporation, All Rights Reserved.
+;
+;SPDX-Licence-Identifier: GPL-2.0
+;
+;Copyright (c) 2017  Samsung Electronics Co., Ltd.
+;Copyright (c) 2017  Andi Shyti <andi@etezian.org>
+;                    Andi Shyti <andi.shyti@samsung.com>
+;
+;Copyright (c) 2022 - 2023  Morc - Richard Gráčik
+;
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=HIDClass
+ClassGuid={745A17A0-74D3-11D0-B6FE-00A0C90F57DA}
+Provider=%ProviderString%
+DriverVer = 12/13/2026,0.0.90.5
+CatalogFile=N976nTouchIrq.cat
+PnpLockdown = 1
+
+[Manufacturer]
+%ManufacturerString%=Microsoft,NTarm64.10.0...16299
+
+[Microsoft.NTarm64.10.0...16299]
+%DeviceDesc%=N976nTouchIrq, ACPI\NNTC0092
+
+[N976nTouchIrq.NT]
+CopyFiles=KMDriverCopy
+
+[N976nTouchIrq.NT.hw]
+AddReg=N976nTouchIrq_AddReg
+
+[N976nTouchIrq.NT.Services]
+AddService=N976nTouchIrq,0x00000002,N976nTouchIrq_Service_Inst
+
+[N976nTouchIrq.NT.Wdf]
+KmdfService=N976nTouchIrq,N976nTouchIrq_Wdf
+
+[N976nTouchIrq_Wdf]
+KmdfLibraryVersion=1.15
+
+
+[N976nTouchIrq_AddReg]
+HKR,,"UpperFilters",    %REG_MULTI_SZ%, mshidkmdf
+HKR,,"MultiportDevice", %REG_DWORD%,    0
+HKR,,"XRevert",0x00010001,0
+HKR,,"YRevert",0x00010001,0
+HKR,,"XYExchange",0x00010001,0
+HKR,,"XMin",0x00010001,0
+HKR,,"XMax",0x00010001,4095
+HKR,,"YMin",0x00010001,0
+HKR,,"YMax",0x00010001,4095
+
+[N976nTouchIrq_Service_Inst]
+DisplayName    = %ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %13%\N976nTouchIrq.sys
+
+[KMDriverCopy]
+N976nTouchIrq.sys
+
+[SourceDisksNames]
+1=%DiskDesc%,,,
+
+[SourceDisksFiles]
+N976nTouchIrq.sys=1
+
+[DestinationDirs]
+KMDriverCopy=13
+
+;---------------------------------------------------------------;
+
+[Strings]
+ProviderString     = "Morc - Richard Gráčik"
+ManufacturerString = "Samsung Electronics Co."
+DeviceDesc         = "N976N Y771 Touch Interrupt Development Device"
+ServiceDesc        = "N976N Y771 Touch Interrupt Development Service"
+DiskDesc           = "N976N Y771 Touch Interrupt Sources"
+REG_MULTI_SZ            = 0x00010000
+REG_DWORD               = 0x00010001

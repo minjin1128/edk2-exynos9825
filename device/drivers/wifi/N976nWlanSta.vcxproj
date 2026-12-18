@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{C58C447D-219A-48AF-AA19-E4FB1A508633}</ProjectGuid>
+    <ProjectName>N976nWlanSta</ProjectName>
+    <TargetName>N976nWlanSta</TargetName>
+    <WindowsTargetPlatformVersion>10.0.28000.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.22000.0</WindowsTargetPlatformMinVersion>
+    <KMDF_VERSION_MAJOR>1</KMDF_VERSION_MAJOR>
+    <KMDF_VERSION_MINOR>33</KMDF_VERSION_MINOR>
+    <KMDF_MINIMUM_VERSION_REQUIRED>33</KMDF_MINIMUM_VERSION_REQUIRED>
+    <NetAdapterDriver>true</NetAdapterDriver>
+    <NETADAPTER_VERSION_MAJOR>2</NETADAPTER_VERSION_MAJOR><NETADAPTER_VERSION_MINOR>2</NETADAPTER_VERSION_MINOR>
+    <WifiDriver>true</WifiDriver>
+    <WIFI_VERSION_MAJOR>1</WIFI_VERSION_MAJOR><WIFI_VERSION_MINOR>0</WIFI_VERSION_MINOR>
+    <SignMode>Off</SignMode>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset>
+    <ConfigurationType>Driver</ConfigurationType>
+    <DriverType>KMDF</DriverType>
+    <DriverTargetPlatform>Universal</DriverTargetPlatform>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WppEnabled>false</WppEnabled>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>_HAS_EXCEPTIONS=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(DDK_INC_PATH)wlan\2.0;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <WarningLevel>Level4</WarningLevel>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <Optimization>MinSpace</Optimization>
+      <AdditionalOptions>%(AdditionalOptions) /Zc:throwingNew- /Brepro /arch:armv8.0 /forceInterlockedFunctions-</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>Cng.lib;$(DDK_LIB_PATH)wlan\2.0\WificxTLVGenParse.lib;ntstrsafe.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+      <AdditionalOptions>/Brepro /PDBALTPATH:$(TargetName).pdb %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Driver.c" />
+    <ClCompile Include="Lease.c" />
+    <ClCompile Include="FirmwareBoot.c" />
+    <ClCompile Include="RingPlan.c" />
+    <ClCompile Include="RxDomain.c" />
+    <ClCompile Include="TxDomain.c" />
+    <ClCompile Include="TxSta.c" />
+    <ClCompile Include="FlowDelete.c" />
+    <ClCompile Include="CtrlTransport.c" />
+    <ClCompile Include="Ctrl1Dma.c" />
+    <ClCompile Include="Msg1.c" />
+    <ClCompile Include="RingCtl.c" />
+    <ClCompile Include="RxCredits.c" />
+    <ClCompile Include="ScanCommon.c" />
+    <ClCompile Include="EscanBss.c" />
+    <ClCompile Include="RadioStart.c" />
+    <ClCompile Include="RadioClm.c" />
+    <ClCompile Include="ControlChannel.c" />
+    <ClCompile Include="OfflineDomain.c" />
+    <ClCompile Include="PrivateTable.c" />
+    <ClCompile Include="Payload.c" />
+    <FilesToPackage Include="$(TargetPath)" />
+  </ItemGroup>
+  <Target Name="ValidateOfflineBuild" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(Platform)' != 'ARM64'" Text="N976nWlanSta supports ARM64." />
+    <Error Condition="'$(SignMode)' != 'Off'" Text="Use the separately reviewed device signing/deployment workflow." />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ItemGroup>
+    <ClCompile Include="Capabilities.cpp" />
+    <ClCompile Include="CxAssociation.cpp" />
+    <ClCompile Include="CxCommand.cpp" />
+    <ClCompile Include="CxDevice.cpp" />
+    <ClCompile Include="CxEscan.cpp" />
+    <ClCompile Include="CxKeys.cpp" />
+    <ClCompile Include="CxRx.cpp" />
+    <ClCompile Include="CxScanTask.cpp" />
+    <ClCompile Include="CxStation.cpp" />
+    <ClCompile Include="RxFilter.c" />
+    <ClCompile Include="TlvMemory.cpp" />
+    <ClCompile Include="WinBridge.cpp" />
+    <ClCompile Include="WinLink.c" />
+    <ClCompile Include="WinSecurity.c" />
+    <ClCompile Include="WinTx.cpp" />
+  </ItemGroup>
+</Project>

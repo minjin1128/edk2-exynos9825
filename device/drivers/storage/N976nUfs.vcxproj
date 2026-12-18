@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <ItemGroup Label="ProjectConfigurations"><ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration></ItemGroup>
+ <PropertyGroup Label="Globals"><ProjectGuid>{0DCA6D78-6B6A-4E71-9B79-78D190200078}</ProjectGuid><ProjectName>N976nUfs</ProjectName><TargetName>N976nUfs</TargetName><WindowsTargetPlatformVersion>10.0.28000.0</WindowsTargetPlatformVersion><WindowsTargetPlatformMinVersion>10.0.19041.0</WindowsTargetPlatformMinVersion><SignMode>Off</SignMode></PropertyGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+ <PropertyGroup Label="Configuration"><TargetVersion>Windows10</TargetVersion><UseDebugLibraries>false</UseDebugLibraries><PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset><ConfigurationType>Driver</ConfigurationType><DriverType>WDM</DriverType><DriverTargetPlatform>Universal</DriverTargetPlatform></PropertyGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+ <!-- Public build integration. The original project linked a caller-assembled
+      object. Build that same ARM64 object before linking the miniport. -->
+ <PropertyGroup>
+   <NufNcObject>$(IntDir)N976nNcRanges.obj</NufNcObject>
+   <ArmAsm64Exe Condition="'$(ArmAsm64Exe)'=='' AND Exists('$(VCToolsInstallDir)bin\Hostarm64\arm64\armasm64.exe') AND ('$(PROCESSOR_ARCHITECTURE)'=='ARM64' OR '$(PROCESSOR_ARCHITEW6432)'=='ARM64')">$(VCToolsInstallDir)bin\Hostarm64\arm64\armasm64.exe</ArmAsm64Exe>
+   <ArmAsm64Exe Condition="'$(ArmAsm64Exe)'=='' AND Exists('$(VCToolsInstallDir)bin\Hostx64\arm64\armasm64.exe')">$(VCToolsInstallDir)bin\Hostx64\arm64\armasm64.exe</ArmAsm64Exe>
+   <ArmAsm64Exe Condition="'$(ArmAsm64Exe)'=='' AND Exists('$(VCToolsInstallDir)bin\Hostx86\arm64\armasm64.exe')">$(VCToolsInstallDir)bin\Hostx86\arm64\armasm64.exe</ArmAsm64Exe>
+ </PropertyGroup>
+ <Target Name="NufBuildRangeObject" BeforeTargets="Link">
+   <Error Condition="'$(Platform)'!='ARM64' OR '$(Configuration)'!='Release'" Text="Expected Release|ARM64." />
+   <Error Condition="!Exists('$(ArmAsm64Exe)')" Text="Install the MSVC ARM64 tools or set ArmAsm64Exe." />
+   <MakeDir Directories="$(IntDir)" />
+   <Exec Command="&quot;$(ArmAsm64Exe)&quot; -nologo -o &quot;$(NufNcObject)&quot; &quot;$(MSBuildProjectDirectory)\N976nNcRanges.asm&quot;" />
+ </Target>
+ <ItemDefinitionGroup><ClCompile><WarningLevel>Level3</WarningLevel><BufferSecurityCheck>true</BufferSecurityCheck><ControlFlowGuard>Guard</ControlFlowGuard><Optimization>MinSpace</Optimization><LanguageStandard_C>stdc11</LanguageStandard_C><PreprocessorDefinitions>NUF_KERNEL_BUILD=1;NUF_NC_RANGES=1;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalOptions>%(AdditionalOptions) /Brepro /arch:armv8.0 /forceInterlockedFunctions-</AdditionalOptions></ClCompile><Link><GenerateDebugInformation>true</GenerateDebugInformation><AdditionalDependencies>$(NufNcObject);storport.lib;%(AdditionalDependencies)</AdditionalDependencies><AdditionalOptions>/Brepro %(AdditionalOptions)</AdditionalOptions></Link></ItemDefinitionGroup>
+ <ItemGroup><ClInclude Include="N976nUfsTrace.h" />
+    <ClCompile Include="N976nGptVolumeView.c" /><ClInclude Include="N976nGptVolumeView.h" /><ClCompile Include="N976nUfsScope.c" /><ClInclude Include="N976nUfsScope.h" /><ClInclude Include="N976nUfsNtfsExpected.h" /><ClInclude Include="N976nUfsSystem.h" /><ClCompile Include="N976nUfsGpt.c" />
+    <ClCompile Include="N976nUfsScsi.c" />
+    <ClCompile Include="N976nUfsGptView.c" />
+    <ClInclude Include="N976nUfsGptView.h" />
+    <ClInclude Include="N976nUfsScsi.h" /><ClCompile Include="N976nUfs.c" /><ClCompile Include="N976nUfsCore.c"><Optimization>MaxSpeed</Optimization><FavorSizeOrSpeed>Speed</FavorSizeOrSpeed></ClCompile><ClCompile Include="N976nUfsLease.c" /><FilesToPackage Include="$(TargetPath)" /></ItemGroup>
+ <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
